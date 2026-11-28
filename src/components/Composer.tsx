@@ -747,6 +747,15 @@ export function Composer({
     },
     [text, caret, editText],
   );
+  // Merkle (A22): dropping the caret into the field when the emoji picker opens lets the
+  // next keystroke close the picker and land in the message, with no extra click.
+  const focusComposer = useCallback(() => {
+    const field = inputRef.current;
+    if (!field) return;
+    field.focus();
+    const at = field.selectionStart ?? field.value.length;
+    field.setSelectionRange(at, at);
+  }, []);
 
   const goal = !group?.dm ? { on: effectiveChannelMode === "goal", onToggle: toggleGoal, solo: !group } : undefined;
 
@@ -968,7 +977,7 @@ export function Composer({
               onAttach={() => fileInput.current?.click()} goal={goal} teach={canLearn ? teachTask : undefined} approval={approvalChoice}
               callBotId={callShown && bot && !group && !placed ? bot.id : undefined}
               onPin={pinPlace} onSetup={setupTask} canSetup={Boolean(canSetup && !group)}
-              onEmoji={insertEmoji} emojiDisabled={Boolean(approval) || locked} />
+              onEmoji={insertEmoji} emojiDisabled={Boolean(approval) || locked} onEmojiOpen={focusComposer} />
           )}
           <div data-composer-actions className={cn("flex items-center", simpleDock ? "gap-2" : "gap-1", stacked && "ms-auto")}>
           {(simpleDock ? stoppable : busy && mayStop) && !locked && (

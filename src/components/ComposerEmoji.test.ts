@@ -15,6 +15,12 @@ vi.mock("emoji-picker-react", () => ({
 
 import { ComposerEmoji } from "./ComposerEmoji";
 
+function fire(target: Element, type: string, init: KeyboardEventInit) {
+  flushSync(() => {
+    target.dispatchEvent(new KeyboardEvent(type, { bubbles: true, cancelable: true, ...init }));
+  });
+}
+
 describe("the composer emoji button", () => {
   let root: Root;
   let container: HTMLDivElement;
@@ -40,6 +46,37 @@ describe("the composer emoji button", () => {
     expect(container.querySelector('[data-testid="picker"]')).not.toBeNull();
     flushSync(() => container.querySelector<HTMLButtonElement>('[data-testid="picker"]')!.click());
     expect(onPick).toHaveBeenCalledWith("🚀");
+  });
+
+  it("closes on the next key typed in the composer, so the choice needs no extra click", () => {
+    flushSync(() => root.render(createElement(ComposerEmoji, { onPick: vi.fn(), returnFocus: () => {} })));
+    flushSync(() => button()!.click());
+    expect(container.querySelector('[data-testid="picker"]')).not.toBeNull();
+    fire(container, "keydown", { key: "a" });
+    expect(container.querySelector('[data-testid="picker"]')).toBeNull();
+    flushSync(() => button()!.click());
+    fire(container, "keydown", { key: " " });
+    expect(container.querySelector('[data-testid="picker"]')).toBeNull();
+    flushSync(() => button()!.click());
+    fire(container, "keydown", { key: "Enter" });
+    expect(container.querySelector('[data-testid="picker"]')).toBeNull();
+  });
+
+  it("stays open while the caret is inside the picker, so its search box still works", () => {
+    flushSync(() => root.render(createElement(ComposerEmoji, { onPick: vi.fn() })));
+    flushSync(() => button()!.click());
+    const picker = container.querySelector<HTMLButtonElement>('[data-testid="picker"]')!;
+    fire(picker, "keydown", { key: "s", bubbles: true });
+    expect(container.querySelector('[data-testid="picker"]')).not.toBeNull();
+  });
+
+  it("ignores a bare modifier key and keeps Escape closing it", () => {
+    flushSync(() => root.render(createElement(ComposerEmoji, { onPick: vi.fn() })));
+    flushSync(() => button()!.click());
+    fire(container, "keydown", { key: "Shift" });
+    expect(container.querySelector('[data-testid="picker"]')).not.toBeNull();
+    fire(container, "keydown", { key: "Escape" });
+    expect(container.querySelector('[data-testid="picker"]')).toBeNull();
   });
 
   it("opens nothing while the composer is disabled", () => {

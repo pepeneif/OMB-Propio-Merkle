@@ -14,7 +14,7 @@ import type { ApprovalChoice } from "./thread-approval";
  * The start of Advanced mode's footer under the field: one + holding every tool, the model, and a chip only for what
  * this conversation changes: Work until done while it is on, an approval level other than the bot's own, a pinned place.
  */
-export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient, onAttach, goal, teach, approval, callBotId, onPin, onSetup, canSetup, onEmoji, emojiDisabled }: {
+export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient, onAttach, goal, teach, approval, callBotId, onPin, onSetup, canSetup, onEmoji, emojiDisabled, onEmojiOpen }: {
   profile?: Bot;
   /** The bot as this conversation runs it; undefined in a room. */
   bot?: Bot;
@@ -32,6 +32,8 @@ export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient
   canSetup?: boolean;
   onEmoji?: (emoji: string) => void;
   emojiDisabled?: boolean;
+  /** Merkle (A22): the emoji picker hands the caret back to the field when it opens. */
+  onEmojiOpen?: () => void;
 }) {
   const place = bot && !remoteClient ? { bot, task, disabled: Boolean(bot.busy), onPin } : undefined;
   const ownLevel = approval && profile && bot && approvalModeFor(bot) !== approvalModeFor(profile);
@@ -68,7 +70,7 @@ export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient
           <Paperclip size={16} strokeWidth={1.75} absoluteStrokeWidth />
         </button>
       )}
-      {!locked && onEmoji && <ComposerEmoji onPick={onEmoji} disabled={emojiDisabled} />}
+      {!locked && onEmoji && <ComposerEmoji onPick={onEmoji} disabled={emojiDisabled} returnFocus={onEmojiOpen} />}
     </div>
   );
 }
