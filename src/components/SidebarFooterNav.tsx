@@ -1,4 +1,4 @@
-import { AppWindow, CalendarDays, FolderOpen, FolderTree, Globe, Network, Puzzle, Zap } from "lucide-react";
+import { AppWindow, CalendarDays, FolderOpen, FolderTree, Globe, Hamburger, Network, Puzzle, Zap } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 
 import { useAppTriggers } from "@/lib/app-triggers";
@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { useCloudFilesReady } from "@/lib/cloud-files";
 import { t } from "@/lib/i18n";
 import { useAdvancedMode } from "@/lib/interface-mode";
+import { useFeature } from "@/lib/use-feature";
 import { useWebPanels } from "@/lib/web-panel-preferences";
 import { useSidebarToolsLayout, type SidebarDensity } from "@/lib/sidebar-preferences";
 import { useStore } from "@/state/store";
@@ -127,6 +128,7 @@ export function SidebarFooterNav({
   const iconSize = iconsOnly && !rail ? 20 : 16;
   const tone = (active: boolean) => (active ? "text-accent" : "text-ink-secondary");
   const automationsNeedYou = useAutomationsNeedYou();
+  const skillBurger = useFeature("skillBurger");
   const automationsRow = <NavRow
     id="automations"
     label={t("sidebar.nav.automations")}
@@ -136,6 +138,15 @@ export function SidebarFooterNav({
     attention={automationsNeedYou}
     icon={(active) => <CalendarDays size={iconSize} className={tone(active)} />}
     onClick={() => dispatch({ type: "showRoutines", view: "list", scope: "schedules" })}
+  />;
+  const skillBurgersRow = skillBurger && <NavRow
+    id="skill-burgers"
+    label={t("skillBurger.list.title")}
+    iconsOnly={iconsOnly || toolbar}
+    rail={rail}
+    active={state.activeView === "skill-burgers"}
+    icon={(active) => <Hamburger size={iconSize} className={tone(active)} />}
+    onClick={() => dispatch({ type: "showSkillBurgers" })}
   />;
   const triggersRow = <NavRow
     id="triggers"
@@ -172,6 +183,7 @@ export function SidebarFooterNav({
   const rows = (
     <>
       {automationsRow}
+      {skillBurgersRow}
       {triggersRow}
       {appsRow}
       {(advanced || iconsOnly) && (

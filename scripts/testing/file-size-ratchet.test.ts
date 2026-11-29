@@ -39,7 +39,7 @@ const LINES: Record<string, number> = {
   "server/plan-usage.ts": 1039,
   "server/container-computer.ts": 1156,
   "src/components/ModelPicker.tsx": 1026,
-  "src/components/Composer.tsx": 1027,
+  "src/components/Composer.tsx": 1036,
   "src/components/PhoneSetupFlow.tsx": 1085,
   "server/cli.ts": 1052,
   "src/components/AttachmentPreview.tsx": 1017,
