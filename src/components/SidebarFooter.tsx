@@ -66,7 +66,7 @@ function ToolsFoldButton({ collapsed, alert, onToggle }: { collapsed: boolean; a
       aria-label={label}
       title={label}
       onClick={onToggle}
-      className="relative mx-auto flex size-[46px] shrink-0 items-center justify-center rounded-xl text-ink-secondary hover:bg-raised hover:text-ink"
+      className="relative mx-auto flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-secondary hover:bg-raised hover:text-ink"
     >
       <Chevron size={18} aria-hidden="true" />
       {alert && <span data-testid="section-alert" aria-hidden="true" className="absolute end-2 top-2 size-2 rounded-full bg-danger" />}
