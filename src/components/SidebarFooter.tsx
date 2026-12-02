@@ -66,7 +66,7 @@ function ToolsFoldButton({ collapsed, alert, onToggle }: { collapsed: boolean; a
       aria-label={label}
       title={label}
       onClick={onToggle}
-      className="relative mx-auto flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-secondary hover:bg-raised hover:text-ink"
+      className="relative mx-auto flex size-7 shrink-0 items-center justify-center rounded-lg text-ink-secondary hover:bg-raised hover:text-ink"
     >
       <Chevron size={18} aria-hidden="true" />
       {alert && <span data-testid="section-alert" aria-hidden="true" className="absolute end-2 top-2 size-2 rounded-full bg-danger" />}
@@ -88,7 +88,7 @@ export function SidebarFooter({ density, simple = false, owner = null, archived,
   const icons = density === "icons";
   const toolsOpen = !icons || !toolsCollapsed;
   return (
-    <div className={cn(density === "icons" ? "flex flex-col items-center gap-0 px-2 pb-2 pt-1" : "px-3 pb-3 pt-2")}>
+    <div className={cn(density === "icons" ? "flex flex-col items-center gap-0 px-2 pb-1 pt-0" : "px-3 pb-3 pt-2")}>
       {icons && <ToolsFoldButton collapsed={toolsCollapsed} alert={toolsCollapsed && automationsNeedYou} onToggle={onToggleTools} />}
       {toolsOpen && <SidebarFooterNav density={density} collapsed={toolsCollapsed} onToggleCollapsed={onToggleTools} />}
       {icons ? (
