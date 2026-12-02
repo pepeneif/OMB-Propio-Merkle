@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.180 + el port propio** en alfa (imagen `v0.1.180-cos-r5`) y **v0.1.171 + parches 022–032**
+> **v0.1.192 + el port propio** en alfa (imagen `v0.1.192-cos-r6`) y **v0.1.171 + parches 022–032**
 > en beta (imagen `v0.1.171-cos-r11`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,20 +9,44 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v180-cos`** → `807e187f5` (r5), lo que corre **alfa**.
+- **Estado vigente:** rama **`merkle/v192-cos`** → `a3711771a` (r6), lo que corre **alfa**.
 - **Beta:** rama `merkle/v171-p0008` → `f47143010`, imagen `openmausbot:v0.1.171-cos-r11`.
-- El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 180 no se sube
+- El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v180-cos`** (`807e187f5`) = **estado vigente en alfa**: v0.1.180 + el port propio + r2 a r5.
+- **`merkle/v192-cos`** (`a3711771a`) = **estado vigente en alfa**: v0.1.192 + el port propio + r2 a r6.
+- **`merkle/v187-cos`** (`3688a971e`) = anterior: v0.1.187 + el port propio (r1).
+- **`merkle/v181-cos`** (`2ff798d87`) = anterior: v0.1.181 + el port propio (r1).
+- **`merkle/v180-cos`** (`807e187f5`) = anterior: v0.1.180 + el port propio + r2 a r5.
 - **`merkle/v171-p0008`** (`f47143010`) = **lo que corre beta**: v0.1.171 + 022–032.
 - **`merkle/v171-cos-r10`** (`e2cc7b13b`) = anterior: v0.1.171 + 022–031. Rollback de beta.
 - `merkle/v170-cos` (`9947747aa`) = anterior (v0.1.170 + 022 + 023 + gate).
 - `merkle/v169-cos` (`d040e854`) = v0.1.169 + parches 001–022 + cosméticos + riel.
 - `merkle/v169-port`, `merkle/v169-mcpgate`, `merkle/v167-port`, `merkle/v165-port`, `merkle/v153-port`,
   `merkle/port-v143`, `base-v0.1.140` = etapas anteriores, conservadas como historia.
+
+## La línea v0.1.192 (alfa, 2026-12-02)
+
+Árbol `/home/pepeneif/m192`, rama `merkle/v192-cos`, desde **`v0.1.192`** (`b73c43d5e`,
+2026-12-02 05:18 UTC). El port propio sobre la 192 son **135 archivos, +3,216/−511**; el merge
+`5ee8ec3d5` tuvo **29 conflictos** (15 catálogos de idioma y 14 archivos de código). `typecheck`
+limpio y 46 pruebas dirigidas en verde antes del corte.
+
+| Commit | Imagen | Qué trae |
+|---|---|---|
+| `5ee8ec3d5` | `v0.1.192-cos-r1` (`6d18b50699c7`) | Port completo de la v0.1.192 con todo el linaje propio: cabecera completa, píldoras A17, mango de burbujas, mango en Skill Burger, selección de texto, 030/031/032, emojis y `/setup`, compositor a 2 renglones y avatar del riel sin el nombre del cuerpo |
+| `65dd1deb6` | `v0.1.192-cos-r2` (`bbcf69f0809e`) | **A24:** cabecera a la izquierda como A17, sin el `+` de hilo nuevo, organigrama dentro de Team map y riel de avatares un poco más abajo |
+| `9b6308801` | `v0.1.192-cos-r3` (`28be9c4f37ad`) | Pie de iconos más compacto para que el riel de avatares baje ~50 px |
+| `4843b5caa` | `v0.1.192-cos-r4` (`16bb003f9e94`) | `--glass-reach: 0` en línea sobre el frame de la columna: quita la banda opaca de 24 px entre el último avatar y «Collapse tools» |
+| `0c6aa5684` | `v0.1.192-cos-r5` (`fee395158959`) | Cajas de los iconos del pie a 40 px, igual que «Device status» (automations, Skill Burgers, Triggers, Team map, Files, Published apps y Team files) |
+| `a3711771a` | `v0.1.192-cos-r6` (`4cbdeef23c84`) | Solo las cajas del pie a 40 px; el riel simple vuelve a 36 px (la r5 lo había cambiado por error) |
+
+Los `.patch` de cada revisión están en `versiones-omb/parches/v192/` del sitio de datos
+(`data.merkle.space/reportes/versiones-omb/parches/v192/`) y en
+`/home/pepeneif/omb-upgrade-docs/patches/v192/`. La `r1` es `v192-r1-port-completo.patch`
+(`git diff v0.1.192..5ee8ec3d5`).
 
 ## La línea v0.1.181 (alfa, 2026-11-26)
 
@@ -101,13 +125,15 @@ Los `.patch` uno por uno están en `versiones-omb/parches/v171/` del sitio de da
 
 ## Verificación
 
+- **v0.1.192:** `typecheck` limpio y 46 pruebas dirigidas en verde antes del corte; la r6 solo cambia
+  el tamaño del riel simple. Bundles servidos comprobados y `problems: []` en alfa.
 - **v0.1.180:** `typecheck`, `lint`, `i18n:check` y 433 pruebas dirigidas en la r1; 61 de
   `ChatView.controls` en la r2; `oxlint` 0/0 y 61 de cabecera + 18 de inbox/riel en la r3; 16 de
   `skill-burger` en la r5. Bundles servidos comprobados (`App-CUb8ewLa.js` con `burger-fold bbl bbl-run`,
   `styles-CQc26LgA.css` con `--color-selection:var(--color-raised-hover)`).
 - **v0.1.171:** `tsc --noEmit` limpio, `pre-push` con **128 guards** en verde y turno real con navegador.
-- Alfa corre `openmausbot:v0.1.180-cos-r5` (`ba096b4f7150`, 2.14 GB) sana desde el
-  2026-11-26 03:27:23 UTC, health `0.1.180` y `problems: []`.
+- Alfa corre `openmausbot:v0.1.192-cos-r6` (`4cbdeef23c84`, 2.1 GB) sana desde el
+  2026-12-02 14:08:03 UTC, health `0.1.192` y `problems: []`.
 - Beta corre `openmausbot:v0.1.171-cos-r11` (`cef9c6fa0cf5`, 3.35 GB) sana desde el
   2026-11-25 08:22:17 UTC, health `0.1.171` y `problems: []`.
 - `context.compactAt`: **150,000** en alfa y **60,000** en beta.
@@ -126,8 +152,11 @@ Los `.patch` uno por uno están en `versiones-omb/parches/v171/` del sitio de da
 
 ## Reversión
 
-- Alfa dentro de la 180: cambiar la imagen a `r4` (`14be44705de3`), `r3` (`76e16b283593`), `r2`
-  (`e8bc25a3b784`) o `r1` (`01a126473bb3`), sin tocar el volumen.
+- Alfa dentro de la 192: cambiar la imagen a `r5` (`fee395158959`), `r4` (`16bb003f9e94`), `r3`
+  (`28be9c4f37ad`), `r2` (`bbcf69f0809e`) o `r1` (`6d18b50699c7`), sin tocar el volumen. Scripts:
+  `~/revertir-r192-r6.sh` (→ r5) y `~/revertir-r192-r5.sh` (→ r4).
+- Alfa de la 192 a la 187: `/home/pepeneif/revertir-r187-r1.sh` (→ `v0.1.187-cos-r1`, `b0c071ab1fed`),
+  sin tocar el volumen: todas leen y escriben formato de datos 2.
 - Alfa de la 180 a la 171: `/home/pepeneif/revertir-r180.sh` (restaura `alfa_data-clean.tar.zst` y borra
   `data-format.json`).
 - Beta: `/home/pepeneif/revertir-r11.sh` (compose a `r10`); más atrás, `revertir-r10.sh` y `revertir-r8.sh`;
