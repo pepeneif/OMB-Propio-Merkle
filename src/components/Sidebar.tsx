@@ -1240,7 +1240,7 @@ export const Sidebar = memo(function Sidebar({ open, onClose, collapseToIcons = 
         open ? "max-md:translate-x-0" : "max-md:-translate-x-full",
       )}
     >
-      <GlassScrollFrame className="flex-1 [--glass-reach:0px]" fade={!advanced}><PlaceTint />
+      <GlassScrollFrame className="flex-1" fade={!advanced} style={{ "--glass-reach": "0px" } as CSSProperties}><PlaceTint />
       <GlassBar edge="top" className="z-20">
       <div
         data-sidebar-top-row={corner ? "corner" : simpleDesk ? "simple" : true}
