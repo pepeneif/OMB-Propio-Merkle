@@ -49,7 +49,7 @@ function NavRow({
       className={cn(
         "relative flex items-center rounded-xl transition-colors",
         // A labelled row follows the bot rows: a 16px icon, a 10px gap, a regular 14/20 label and the ink hover.
-        rail ? "size-9 shrink-0 justify-center" : iconsOnly ? "mx-auto size-8 shrink-0 justify-center" : "w-full min-h-9 gap-3 px-3 py-1.5 text-left",
+        rail ? "size-[46px] shrink-0 justify-center" : iconsOnly ? "mx-auto size-10 shrink-0 justify-center" : "w-full min-h-9 gap-3 px-3 py-1.5 text-left",
         active ? "bg-raised text-ink" : "text-ink hover:bg-ink/[0.06]",
       )}
     >
