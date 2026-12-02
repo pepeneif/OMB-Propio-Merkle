@@ -1129,22 +1129,19 @@ export async function vpsComputerAction(
         assertUsableContainer(before);
         await applyResourcesBeforeStart(containerRef, vpsResources(cfg), run);
         await run(["start", containerRef]);
-      } else if (action === "remove") {
+      } else {
         dropDesktopLease(key);
-        // Skips the usability check (remove escapes a broken container); the ownership labels are the only gate.
-        if (before.container === "missing") return before;
+        // Skips the usability check (stop and remove shut down a broken or outdated container); ownership labels are the only gate.
+        if (action === "remove" && before.container === "missing") return before;
+        if (action === "stop" && before.container !== "running") throw Object.assign(new Error("The VPS container is not running"), { status: 409 });
         if (!before.managed) {
           throw Object.assign(
             new Error("The VPS container name is occupied by a container OpenMausBot did not create — remove it on the VPS yourself"),
             { status: 409 },
           );
         }
-        await run(["rm", "-f", containerRef]);
+        await run(action === "remove" ? ["rm", "-f", containerRef] : ["stop", containerRef]);
         return await computeVpsComputerStatus(cfg, botId, runner);
-      } else {
-        if (before.container !== "running") throw Object.assign(new Error("The VPS container is not running"), { status: 409 });
-        assertUsableContainer(before);
-        await run(["stop", containerRef]);
       }
       // A running container that already answered the container check needs no start, so its desktop is the
       // turn's own claim: the first frame proves it and renews the lease, and a dead driver fails that call.
@@ -1155,7 +1152,7 @@ export async function vpsComputerAction(
         // dead desktop fails that call instead of the turn silently believing it has a screen.
         return { ...before, ready: true, desktopReady: false, desktop_error: null, problem: null };
       }
-      const settled = await (action === "stop" ? computeVpsComputerStatus(cfg, botId, runner) : waitForVpsReady(cfg, botId, runner));
+      const settled = await waitForVpsReady(cfg, botId, runner);
       if (action === "provision" && runner === defaultRunner) grantDesktopLease(key, settled);
       else dropDesktopLease(key);
       return settled;
