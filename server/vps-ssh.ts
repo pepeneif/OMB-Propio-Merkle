@@ -170,6 +170,7 @@ export async function ensureVpsSshMaster(
         timeout: remaining,
         killSignal: "SIGKILL",
         maxBuffer: 64 * 1024,
+        windowsHide: true,
       }, (error, _stdout, stderr) => {
         if (!error) { resolve(); return; }
         const killed = (error as { killed?: boolean }).killed === true;

@@ -123,11 +123,15 @@ function networkEnv(source: NodeJS.ProcessEnv | Record<string, string | undefine
   return env;
 }
 
+/** How a mount serves its tools through a search: `always` when the turn's tool menu left the server out, else only once
+ * they are too many to list; `record` is where its whole list is kept for the next turn's menu. */
+export interface ToolSearchMount { always?: boolean; record?: string }
+
 export interface StdioServerOptions {
   nodeEnv?: Record<string, string>;
   execPath?: string;
   sourceEnv?: NodeJS.ProcessEnv | Record<string, string | undefined>;
-  directory?: { name: string; toolScope?: ToolScope };
+  directory?: { name: string; toolScope?: ToolScope } & ToolSearchMount;
   configEnvName?: string;
   apps?: AppMount;
 }
@@ -145,7 +149,8 @@ export function mcpStdioServer(server: unknown, options: StdioServerOptions = {}
   if (options.directory) {
     const scope = parseToolScope(options.directory.toolScope);
     if (!/^[a-z][a-z0-9_-]{0,31}$/.test(options.directory.name) || !scope.ok) throw new Error("Invalid MCP tool search configuration.");
-    directory = JSON.stringify({ name: options.directory.name, ...(scope.scope ? { toolScope: scope.scope } : {}) });
+    const { always, record } = options.directory;
+    directory = JSON.stringify({ name: options.directory.name, ...(scope.scope ? { toolScope: scope.scope } : {}), ...(always ? { always: true } : {}), ...(record ? { record } : {}) });
   }
   const settings = {
     OMB_REMOTE_MCP_SERVER: JSON.stringify(remote),
@@ -173,7 +178,8 @@ export function gateServer(input: {
   nodeEnv?: Record<string, string>;
   execPath?: string;
   configEnvName?: string;
-  directory?: boolean;
+  /** A search over the server's tools: a URL server's proxy serves it, and for a command server the gate does. */
+  directory?: boolean | ToolSearchMount;
   sourceEnv?: NodeJS.ProcessEnv | Record<string, string | undefined>;
   gateRemote?: boolean;
   apps?: AppMount;
@@ -181,23 +187,21 @@ export function gateServer(input: {
   schemaProfile?: ToolSchemaProfileId;
   /** The engine's provider limits how many tools a request carries: the gate lists at most OMB_TOOL_LIMIT of them. */
   limitsTools?: boolean;
-  /** List three tools (search, describe, call) in place of this server's catalog, built here: for a local server whose
-   * dozens of schemas would otherwise ride along on every request. Nothing is dropped; every tool stays reachable. */
-  buildDirectory?: boolean;
 }): { command: string; args: string[]; env: Record<string, string> } | null {
-  const { name, server, budget, apps, schemaProfile, limitsTools, buildDirectory } = input;
+  const { name, server, budget, apps, schemaProfile, limitsTools } = input;
   const parsed = parseToolScope(input.toolScope);
   if (!parsed.ok) throw new Error(parsed.error);
   const scoped = parsed.scope !== undefined;
   const remote = remoteMcpSpec(server) !== undefined;
-  if (budget <= 0 && !scoped && !apps && !schemaProfile && !limitsTools && buildDirectory !== true) return null;
-  const directory = input.directory === true && remote;
-  const builtDirectory = buildDirectory === true;
+  const search = input.directory === true ? {} : input.directory || undefined;
+  const directory = search !== undefined && remote;
+  const ownSearch = search !== undefined && !remote;
+  if (budget <= 0 && !scoped && !apps && !schemaProfile && !limitsTools && !ownSearch) return null;
   const proxyOptions = {
     nodeEnv: input.nodeEnv,
     execPath: input.execPath,
     sourceEnv: input.sourceEnv,
-    ...(directory ? { directory: { name, ...(scoped ? { toolScope: parsed.scope } : {}) } } : {}),
+    ...(directory ? { directory: { name, ...(scoped ? { toolScope: parsed.scope } : {}), ...search } } : {}),
     ...(apps && remote ? { apps } : {}),
   };
   if (!scoped && remote && !(input.gateRemote === true && budget > 0)) {
@@ -219,10 +223,11 @@ export function gateServer(input: {
     OMB_GATE_SPILL_DIR: spillDir(input.threadId),
     OMB_GATE_BUDGET: String(budget),
     ...(scoped ? { OMB_GATE_TOOL_SCOPE: JSON.stringify(parsed.scope) } : {}),
-    ...(directory ? { OMB_GATE_DIRECTORY: "1" } : builtDirectory ? { OMB_GATE_DIRECTORY: "build" } : {}),
+    ...(directory ? { OMB_GATE_DIRECTORY: "1" } : {}),
+    ...(ownSearch ? { OMB_GATE_SEARCH: search.always ? "always" : "auto", ...(search.record ? { OMB_GATE_RECORD: search.record } : {}) } : {}),
     ...(apps && !remote ? { [GATE_APPS_ENV]: JSON.stringify(apps) } : {}),
   };
-  if (input.configEnvName && ((!scoped && !(apps && !remote) && !builtDirectory) || !/^OMB_GATE_CONFIG_[a-f0-9]{64}$/.test(input.configEnvName))) {
+  if (input.configEnvName && ((!scoped && !(apps && !remote) && !ownSearch) || !/^OMB_GATE_CONFIG_[a-f0-9]{64}$/.test(input.configEnvName))) {
     throw new Error("Invalid private MCP gate configuration.");
   }
   return {
