@@ -181,6 +181,7 @@ export const RoomTextMessage = memo(function RoomTextMessage({
               <ReplyQuote
                 message={replyTarget}
                 fallbackName={t("room.fallbackBot")}
+                edgeColor={tintedBot ? tintBorderColor : undefined}
                 compact
                 onJump={() =>
                   dispatch({ type: "focusMessage", threadId, messageId: replyTarget.id })

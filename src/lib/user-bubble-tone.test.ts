@@ -8,6 +8,7 @@ import { SKIN_IDS } from "./skins";
 import {
   BUBBLE_TEXT_MIN,
   mentionChipBackground,
+  quoteEdge,
   quoteSurface,
   selectionBackground,
   userBubbleStyle,
@@ -59,11 +60,22 @@ describe("user bubble tone", () => {
     for (const flat of [true, false]) {
       const surface = (userBubbleStyle(color, { flat }) as Record<string, string>)["--bubble-quote"];
       expect(surface).toBe(quoteSurface(tone.inset, tone.background));
-      expect(contrastRatio(tone.secondary, surface), "excerpt").toBeGreaterThanOrEqual(BUBBLE_TEXT_MIN);
-      expect(contrastRatio(tone.ink, surface), "name").toBeGreaterThanOrEqual(BUBBLE_TEXT_MIN);
     }
     const rule = css.match(/\.user-bubble-colored \[data-reply-quote\]\s*\{([^}]*)\}/)?.[1] ?? "";
-    expect(rule).toMatch(/background-color:\s*var\(--bubble-quote\)/);
+    expect(rule).toMatch(/background-color:\s*#ffffff/);
+    expect(rule).toMatch(/color:\s*var\(--bubble-quote-ink-soft/);
+    expect(rule).toMatch(/box-shadow:\s*inset 0 0 0 1px var\(--bubble-quote-edge[,)]/);
+  });
+
+  it.each(MAUS_COLOR_NAMES)("edges the %s bubble's reply quote in its hue at 3:1 on white, with readable ink", (color) => {
+    const tone = userBubbleTone(color);
+    const style = userBubbleStyle(color) as Record<string, string>;
+    expect(tone.hue).toBe(MAUS_COLORS[color]);
+    const edge = style["--bubble-quote-edge"];
+    expect(edge).toBe(quoteEdge(MAUS_COLORS[color]));
+    expect(contrastRatio(edge, "#ffffff")).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(style["--bubble-quote-ink"], "#ffffff"), "name").toBeGreaterThanOrEqual(BUBBLE_TEXT_MIN);
+    expect(contrastRatio(style["--bubble-quote-ink-soft"], "#ffffff"), "excerpt").toBeGreaterThanOrEqual(BUBBLE_TEXT_MIN);
   });
 
   it("keeps yellow bright with dark text instead of darkening it to olive", () => {

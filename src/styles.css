@@ -3928,10 +3928,17 @@ button:disabled.bg-danger {
   background: color-mix(in srgb, var(--mention-color) 22%, var(--color-inset));
   text-decoration-color: var(--color-ink);
 }
-/* The tone's quiet ink only just clears AA on the bare fill, so the reply quote
-   sits on the tone's darker quote surface instead of the light ink veil. */
+/* A reply quote in the person's coloured bubble sits on plain white, edged in the quoted bot's hue
+   (--bubble-quote-edge, that hue darkened only as far as 3:1 on white needs). White is fixed on purpose:
+   the bubble's own inks are light, so the quote carries its own dark ink (--bubble-quote-ink) instead of
+   inheriting them. The old dark quote surface (--bubble-quote) stays defined but paints nothing now. */
 .user-bubble-colored [data-reply-quote] {
-  background-color: var(--bubble-quote);
+  background-color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px var(--bubble-quote-edge, var(--color-hairline));
+  color: var(--bubble-quote-ink-soft, #6b6559) !important;
+}
+.user-bubble-colored [data-reply-quote] .text-ink {
+  color: var(--bubble-quote-ink, #1a1a18) !important;
 }
 .user-bubble-colored::selection,
 .user-bubble-colored *::selection {

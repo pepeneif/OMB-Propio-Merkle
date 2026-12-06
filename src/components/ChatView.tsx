@@ -456,6 +456,7 @@ const Bubble = memo(function Bubble({
               <ReplyQuote
                 message={replyTarget}
                 fallbackName={botName}
+                edgeColor={tinted ? tintBorderColor : undefined}
                 compact
                 onJump={() =>
                   dispatch({ type: "focusMessage", threadId, messageId: replyTarget.id })

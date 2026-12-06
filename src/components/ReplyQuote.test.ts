@@ -37,6 +37,14 @@ describe("reply quote in a sent message", () => {
     expect(html).toContain("rounded-2xl");
     expect(html).toContain("bg-ink/[0.06]");
     expect(html).not.toMatch(/border-s|border-accent/);
+    expect(html).not.toContain("box-shadow");
     expect(html).toContain(">Willow<");
+  });
+
+  it("sits on the card's white, edged in the quoted bot's hue", () => {
+    const html = renderToStaticMarkup(createElement(ReplyQuote, { message: target, compact: true, edgeColor: "#009957", onJump: () => {} }));
+    expect(html).toContain("bg-white");
+    expect(html).not.toContain("bg-ink/[0.06]");
+    expect(html).toContain("box-shadow:inset 0 0 0 1px #009957");
   });
 });

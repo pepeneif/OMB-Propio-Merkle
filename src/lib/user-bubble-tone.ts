@@ -6,6 +6,9 @@ import { MAUS_COLORS, type MausColor } from "./mascot";
 
 const WHITE = "#ffffff";
 const INK = "#101410";
+/** The reply quote's fixed white surface: its name and excerpt inks, measured on white (6.0:1 and 5.75:1). */
+const QUOTE_INK = "#1a1a18";
+const QUOTE_INK_SOFT = "#6b6559";
 /** Body text. 15px is normal text, so the bar is 4.5:1, not the large-text 3:1. */
 export const BUBBLE_TEXT_MIN = 4.5;
 /** A border or focus ring: WCAG 1.4.11. */
@@ -19,6 +22,7 @@ export const SELECTION_WHITE_MIX = 0.55;
 const YELLOW_HUES = { from: 65, to: 115 };
 
 export type UserBubbleTone = {
+  hue: string;
   background: string;
   deep: string;
   gradient: string;
@@ -57,6 +61,14 @@ function reach(target: string, hue: string, on: string, min: number): string {
     } else lo = mid;
   }
   return contrastRatio(best, on) >= min ? best : target;
+}
+
+/**
+ * The 1 px edge of a reply quote: the bot's hue moved toward black only as far as WCAG 1.4.11 needs, so the
+ * quote stays the white Jose asked for and a light hue (yellow, orange, cyan) still reads on it.
+ */
+export function quoteEdge(hue: string): string {
+  return contrastRatio(hue, WHITE) >= UI_MIN ? hue : reach(INK, hue, WHITE, UI_MIN);
 }
 
 const lightEnough = (hue: string, on: string, min: number) => reach(WHITE, hue, on, min);
@@ -123,6 +135,7 @@ function whiteInkTone(palette: string): UserBubbleTone {
   const danger = lightEnough("#ff6d80", background, BUBBLE_TEXT_MIN);
   const success = lightEnough("#7ddead", background, BUBBLE_TEXT_MIN);
   return {
+    hue: palette,
     background,
     deep,
     gradient: gradientOf(background, deep),
@@ -161,6 +174,7 @@ function darkInkTone(palette: string): UserBubbleTone {
   const danger = darkEnough("#c02b3a", deep, BUBBLE_TEXT_MIN);
   const success = darkEnough("#1f7a4d", deep, BUBBLE_TEXT_MIN);
   return {
+    hue: palette,
     background,
     deep,
     gradient: gradientOf(background, deep),
@@ -189,7 +203,8 @@ function darkInkTone(palette: string): UserBubbleTone {
 export function userBubbleTone(color: MausColor): UserBubbleTone {
   const palette = MAUS_COLORS[color];
   const { h } = toOklch(palette);
-  return h >= YELLOW_HUES.from && h <= YELLOW_HUES.to ? darkInkTone(palette) : whiteInkTone(palette);
+  const tone = h >= YELLOW_HUES.from && h <= YELLOW_HUES.to ? darkInkTone(palette) : whiteInkTone(palette);
+  return { ...tone, hue: palette };
 }
 
 export function mentionChipBackground(mention: string, inset: string): string {
@@ -232,5 +247,8 @@ export function userBubbleStyle(color: MausColor, { flat = false }: { flat?: boo
     "--bubble-selection": tone.selection,
     "--bubble-selection-ink": tone.selectionInk,
     "--bubble-quote": quoteSurface(tone.inset, tone.background),
+    "--bubble-quote-edge": quoteEdge(tone.hue),
+    "--bubble-quote-ink": QUOTE_INK,
+    "--bubble-quote-ink-soft": QUOTE_INK_SOFT,
   } as CSSProperties;
 }

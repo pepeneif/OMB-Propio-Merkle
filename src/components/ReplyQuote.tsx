@@ -12,12 +12,15 @@ export function ReplyQuote({
   onJump,
   onClear,
   compact = false,
+  edgeColor,
 }: {
   message: Message;
   fallbackName?: string;
   onJump?: () => void;
   onClear?: () => void;
   compact?: boolean;
+  /** A 1 px edge in the quoted bot's hue; inside the person's coloured bubble it draws over the card's white. */
+  edgeColor?: string;
 }) {
   const name = replyAuthor(message, fallbackName);
   const body = (
@@ -31,8 +34,10 @@ export function ReplyQuote({
   return (
     <div data-reply-quote className={cn(
       "flex min-w-0 items-center gap-2 rounded-2xl bg-ink/[0.06] text-ink-secondary",
+      edgeColor && "bg-white",
       compact ? "py-1 ps-2.5 pe-2 text-[13px] leading-5" : "py-1.5 ps-3 pe-1.5 text-[13px] leading-5",
-    )}>
+    )}
+      style={edgeColor ? { boxShadow: `inset 0 0 0 1px ${edgeColor}` } : undefined}>
       {onJump ? (
         <button type="button" onClick={onJump} className="flex min-w-0 flex-1 items-center gap-2 rounded-xl text-start hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t("chat.reply.jump")}>
           {body}
