@@ -26,7 +26,7 @@ import {
   Smartphone,
   UserPlus,
   UserRound,
-  Network,
+  UsersRound,
   Zap,
 } from "lucide-react";
 
@@ -341,8 +341,8 @@ export function toolMenuItems({ activeView, automationsNeedYou, onAutomations, o
 }): SidebarMenuItem[] {
   return [
     { key: "automations", label: t("sidebar.nav.automations"), icon: <Zap size={16} />, active: activeView === "routines", attention: automationsNeedYou, onSelect: onAutomations },
-    ...(onTeamMap ? [{ key: "team-map", label: t("sidebar.nav.teamMap"), icon: <Network size={16} />, active: activeView === "team-map", onSelect: onTeamMap }]
-      : onCreateTeam ? [{ key: "create-team", label: t("sidebar.menu.createTeam"), icon: <Network size={16} />, onSelect: onCreateTeam }] : []),
+    ...(onTeamMap ? [{ key: "team-map", label: t("sidebar.nav.teamMap"), icon: <UsersRound size={16} />, active: activeView === "team-map", onSelect: onTeamMap }] : []),
+    ...(onCreateTeam ? [{ key: "create-team", label: t("sidebar.menu.createTeam"), icon: <UserPlus size={16} />, onSelect: onCreateTeam }] : []),
     ...(onFiles ? [{ key: "files", label: t("sidebar.nav.files"), icon: <FolderOpen size={16} />, active: activeView === "files", onSelect: onFiles }] : []),
     ...(onSkillBurgers ? [{ key: "skill-burgers", label: t("skillBurger.list.title"), icon: <Hamburger size={16} />, active: activeView === "skill-burgers", onSelect: onSkillBurgers }] : []),
     ...(onTeamFiles ? [{ key: "team-files", label: t("sidebar.nav.teamFiles"), icon: <FolderTree size={16} />, active: activeView === "team-files", onSelect: onTeamFiles }] : []),
@@ -724,7 +724,8 @@ export function SidebarProfileMenu({ iconOnly = false, rail = false, circle = fa
         activeView: activeView,
         automationsNeedYou: account?.automationsNeedYou ?? automationsNeedYou,
         onAutomations: () => dispatch({ type: "showRoutines", view: "list" }),
-        onTeamMap: hasTeam ? () => dispatch({ type: "showTeamMap" }) : undefined,
+        // Every place has its bots and departments to see on the map, with or without a team.
+        onTeamMap: () => dispatch({ type: "showTeamMap" }),
         onCreateTeam: createTeam ? () => createTeam.inApp ? dispatch({ type: "openCloudAdd", source: WHATS_NEW_SOURCES.team }) : void openExternalLink(createTeam.url) : undefined,
         onFiles: filesReady ? () => dispatch({ type: "showFiles" }) : undefined,
         onSkillBurgers: skillBurger ? () => dispatch({ type: "showSkillBurgers" }) : undefined,
