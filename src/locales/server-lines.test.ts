@@ -343,6 +343,7 @@ const readTree = (path: string) => (existsSync(path) ? readFileSync(path, "utf8"
 const ALLOWED: ReadonlyArray<{ file: string; snippet: string; why: string }> = [
   { file: "server/host/helper-suggestion.ts", snippet: "Want me to sort your email for free?", why: "the app draws this suggestion in its own words (setupSuggestion)" },
   { file: "shared/client-cancel.ts", snippet: "You stopped this.", why: "a stopped turn's marker: the app says it in the reader's language (chat.turnStopped)" },
+  { file: "server/host/conversation-compaction.ts", snippet: "context compaction skipped - nothing new to summarize since the last summary", why: "a tool name shown in an activity row, not a sentence of prose" },
 ];
 
 /** Lines written before this guard, by area: a file and the line's words (" … " where a value goes). Only shrinks. */
