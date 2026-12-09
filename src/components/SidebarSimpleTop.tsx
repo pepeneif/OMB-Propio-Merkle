@@ -52,8 +52,8 @@ export function SidebarSearchToggle({ open, onToggle, corner = false, ref }: { o
 export function SidebarIconsSearch({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-label={t("sidebar.searchAria")} title={t("sidebar.searchAria")}
-      className="flex size-[46px] shrink-0 items-center justify-center rounded-xl text-ink-secondary hover:bg-raised hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-      <Search size={20} />
+      className="flex size-10 shrink-0 items-center justify-center rounded-xl text-ink-secondary hover:bg-raised hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+      <Search size={18} />
     </button>
   );
 }
