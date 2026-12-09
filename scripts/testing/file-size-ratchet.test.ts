@@ -17,15 +17,15 @@ const LISTED_FROM = 1000;
 
 const LINES: Record<string, number> = {
   "server/index.ts": 14915,
-  "src/state/store.tsx": 3272,
+  "src/state/store.tsx": 3261,
   "electron/main.mjs": 3109,
   "server/store.ts": 2246,
-  "src/components/Sidebar.tsx": 1624,
-  "server/drivers/claude.ts": 1794,
+  "src/components/Sidebar.tsx": 1622,
+  "server/drivers/claude.ts": 1793,
   "server/drivers/acp/core.ts": 1514,
   "server/drivers/codex.ts": 1570,
   "server/routines.ts": 1531,
-  "src/components/ComputerPanel.tsx": 1778,
+  "src/components/ComputerPanel.tsx": 1771,
   "src/components/RoutineCalendarPage.tsx": 1455,
   "server/config.ts": 1191,
   "src/components/ChatMarkdown.tsx": 1019,
@@ -33,16 +33,17 @@ const LINES: Record<string, number> = {
   "src/components/ModelPicker.tsx": 1002,
   "src/components/ChatView.tsx": 1188,
   "server/routine-requests.ts": 1467,
-  "src/components/LocalComputerSection.tsx": 1437,
+  "src/components/LocalComputerSection.tsx": 1433,
   "src/components/CursorAvatar.tsx": 1047,
   "server/skills.ts": 1336,
   "server/vps-computer.ts": 1458,
   "scripts/mcp-server.ts": 1295,
   "server/boat.ts": 1242,
-  "server/container-computer.ts": 1150,
+  "server/container-computer.ts": 1148,
   "src/components/PhoneSetupFlow.tsx": 1085,
   "server/cli.ts": 1052,
   "server/meetings/meetbot.ts": 1047,
+  "packages/phone-protocol/src/wire.ts": 1002, // The driver wire contract: one shared file keeps every request and reply shape together.
   "electron/data-dir-lease.node-test.mjs": 846, // the data-folder lease's own tests: many platform cases (Windows probes in data-dir-lease-windows.node-test.mjs)
 };
 
