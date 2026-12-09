@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.192 + el port propio** en alfa (imagen `v0.1.192-cos-r6`) y **v0.1.171 + parches 022–032**
+> **v0.1.200 + el port propio** en alfa (imagen `v0.1.200-cos-r1`) y **v0.1.171 + parches 022–032**
 > en beta (imagen `v0.1.171-cos-r11`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,14 +9,17 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v192-cos`** → `a3711771a` (r6), lo que corre **alfa**.
+- **Estado vigente:** rama **`merkle/v200-cos`**, commit de imagen `3bfb77438`, lo que corre **alfa** (`v0.1.200-cos-r1`).
 - **Beta:** rama `merkle/v171-p0008` → `f47143010`, imagen `openmausbot:v0.1.171-cos-r11`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v192-cos`** (`a3711771a`) = **estado vigente en alfa**: v0.1.192 + el port propio + r2 a r6.
+- **`merkle/v200-cos`** (`3bfb77438`, más el commit de docs) = **estado vigente en alfa**: v0.1.200 + el port propio.
+- **`merkle/v199-cos`** (`b267ea008`) = anterior de alfa: v0.1.199 + el port propio.
+- **`merkle/v198-cos`** (`cd2de9fae`) = anterior de alfa: v0.1.198 + el port propio.
+- **`merkle/v192-cos`** (`a3711771a`) = anterior: v0.1.192 + el port propio + r2 a r6.
 - **`merkle/v187-cos`** (`3688a971e`) = anterior: v0.1.187 + el port propio (r1).
 - **`merkle/v181-cos`** (`2ff798d87`) = anterior: v0.1.181 + el port propio (r1).
 - **`merkle/v180-cos`** (`807e187f5`) = anterior: v0.1.180 + el port propio + r2 a r5.
@@ -26,6 +29,24 @@ modificaciones y la bitácora.
 - `merkle/v169-cos` (`d040e854`) = v0.1.169 + parches 001–022 + cosméticos + riel.
 - `merkle/v169-port`, `merkle/v169-mcpgate`, `merkle/v167-port`, `merkle/v165-port`, `merkle/v153-port`,
   `merkle/port-v143`, `base-v0.1.140` = etapas anteriores, conservadas como historia.
+
+## La línea v0.1.200 (alfa, 2026-12-09)
+
+Árbol `/home/pepeneif/m200`, rama `merkle/v200-cos` (imagen en **`3bfb77438`**), desde **`v0.1.200`**
+(`a475ee099`, 2026-12-09 05:38 UTC). El port propio sobre la 200 son **138 archivos, +2,954/−518**;
+el merge tuvo **23 conflictos** (4 de código —`main.tsx`, `message-history.ts`, `ChatView.tsx` y el
+ratchet— y 19 catálogos de idioma). `typecheck` RC=0, `i18n:check` 19 idiomas / **13,743** cadenas,
+**246 pruebas dirigidas** en verde. Imagen `openmausbot:v0.1.200-cos-r1` (`06c255cee681`, 2.24 GB);
+alfa healthy desde el 2026-12-09 18:21:07 UTC, 0 reinicios, `problems: []`. Datos: escribe 2 / lee 3;
+la vuelta a la 199 es solo cambio de imagen (`~/revertir-r200-r1.sh`). Se mantiene
+`MESSAGE_PAGE_SIZE = 50` en `src/state/first-snapshot.ts`.
+
+## La línea v0.1.199 (alfa, 2026-12-08)
+
+Árbol `/home/pepeneif/m199`, rama `merkle/v199-cos` (`b267ea008`), desde **`v0.1.199`** (`e096d48b4`).
+Port propio: **137 archivos, +2,997/−523**; 27 conflictos resueltos. Imagen
+`openmausbot:v0.1.199-cos-r1` (`7d8adace60fd`, 2.23 GB); alfa del 2026-12-08 17:30 al 2026-12-09
+18:21 UTC. Rollback `~/revertir-r199-r1.sh` a la 198.
 
 ## La línea v0.1.192 (alfa, 2026-12-02)
 

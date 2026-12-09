@@ -1,5 +1,5 @@
-> **Versión propia de Merkle.Space** — fork de trabajo sobre **OpenMausBot v0.1.192** (alfa corre la
-> imagen `v0.1.192-cos-r6`; beta sigue en `v0.1.171-cos-r11`).
+> **Versión propia de Merkle.Space** — fork de trabajo sobre **OpenMausBot v0.1.200** (alfa corre la
+> imagen `v0.1.200-cos-r1`; beta sigue en `v0.1.171-cos-r11`).
 > Repo: `pepeneif/OMB-Propio-Merkle` · Bitácora de parches: [`README-MERKLE.md`](README-MERKLE.md).
 
 <div align="center">
