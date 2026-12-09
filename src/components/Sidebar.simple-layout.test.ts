@@ -363,14 +363,13 @@ describe("Simple-mode sidebar layout", () => {
     expect(tree.some((node) => node.props["data-sidebar-top-buttons"] !== undefined)).toBe(false);
   });
 
-  it("puts inbox, search and the same + menu at the top of the rail, and dragging its edge out opens it again", () => {
+  it("puts search and the same + menu at the top of the rail, without an inbox, and dragging its edge out opens it again", () => {
     setSidebarDensity("icons");
     const railTop = () => render().tree.find((node) => node.type === SidebarRailTop)!;
     const drawn = nodes(SidebarRailTop(railTop().props as Parameters<typeof SidebarRailTop>[0]));
     expect(drawn[0]!.props["data-sidebar-rail-top"]).toBe(true);
-    const inbox = drawn.findIndex((node) => node.type === SidebarInboxButton);
-    expect(inbox).toBeGreaterThan(-1);
-    expect(inbox).toBeLessThan(drawn.findIndex((node) => node.props["aria-label"] === "Search bots and messages"));
+    expect(drawn.some((node) => node.type === SidebarInboxButton), "the inbox lives in the chat head only").toBe(false);
+    expect(drawn.findIndex((node) => node.props["aria-label"] === "Search bots and messages")).toBeGreaterThan(-1);
     const top = () => ({ props: { children: railTop().props.plus as ReactNode } });
     const plus = () => nodes(top().props.children).find((node) => node.type === "button" && node.props["aria-label"] === "New or share")!;
     expect(plus().props.className).toEqual(expect.stringContaining("size-9"));
