@@ -1317,7 +1317,7 @@
 
 .chat-text,
 .chat-md {
-  line-height: 22px;
+  line-height: 1.75;
   font-family: "omb-chat", var(--font-sans);
 }
 :root[data-chat-text-size] .chat-column :is(.chat-text, .chat-md, .chat-raw-markdown) {
@@ -1385,7 +1385,7 @@
 }
 [data-chat-bubble="simple"] :is(.chat-md, .chat-text),
 [data-chat-bubble="simple"].chat-text {
-  line-height: 25px;
+  line-height: 22px;
 }
 /* Not `* + *`: a rule ending in "any element after a sibling" restyles all of a parent's children when one is put in front
    of them (see the settings rows' hairlines below). */

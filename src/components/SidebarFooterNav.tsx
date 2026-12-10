@@ -1,4 +1,4 @@
-import { AppWindow, CalendarDays, FolderOpen, FolderTree, Globe, Hamburger, Puzzle, Rocket, Sparkles, UsersRound, Zap } from "lucide-react";
+import { AppWindow, CalendarDays, FolderOpen, FolderTree, Globe, Hamburger, Puzzle, Rocket, Sparkles, Network, Zap } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 
 import { useAppTriggers } from "@/lib/app-triggers";
@@ -203,7 +203,7 @@ export function SidebarFooterNav({
           tourId="team-tools"
           iconsOnly={iconsOnly || toolbar}
           active={activeView === "team-map"}
-          icon={(active) => <UsersRound size={iconSize} className={tone(active)} />}
+          icon={(active) => <Network size={iconSize} className={tone(active)} />}
           onClick={() => dispatch({ type: "showTeamMap" })}
         />
       )}
