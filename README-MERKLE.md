@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.200 + el port propio** en alfa (imagen `v0.1.200-cos-r3`) y **v0.1.171 + parches 022–032**
+> **v0.1.201 + el port propio** en alfa (imagen `v0.1.201-cos-r1`) y **v0.1.171 + parches 022–032**
 > en beta (imagen `v0.1.171-cos-r11`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,14 +9,15 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v200-cos`**, commit `6ff61c480`, lo que corre **alfa** (`v0.1.200-cos-r3`).
+- **Estado vigente:** rama **`merkle/v201-cos`**, commit `b174190e7`, lo que corre **alfa** (`v0.1.201-cos-r1`).
 - **Beta:** rama `merkle/v171-p0008` → `f47143010`, imagen `openmausbot:v0.1.171-cos-r11`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v200-cos`** (`6ff61c480`) = **estado vigente en alfa**: v0.1.200 + el port propio, con la r2 (Inbox fuera de la columna) y la r3 (riel colapsado).
+- **`merkle/v201-cos`** (`b174190e7`) = **estado vigente en alfa**: v0.1.201 + el port propio (25 conflictos: 19 idiomas y 6 de código).
+- **`merkle/v200-cos`** (`6ff61c480`) = anterior de alfa: v0.1.200 + el port propio, con la r2 (Inbox fuera de la columna) y la r3 (riel colapsado).
 - **`merkle/v199-cos`** (`b267ea008`) = anterior de alfa: v0.1.199 + el port propio.
 - **`merkle/v198-cos`** (`cd2de9fae`) = anterior de alfa: v0.1.198 + el port propio.
 - **`merkle/v192-cos`** (`a3711771a`) = anterior: v0.1.192 + el port propio + r2 a r6.
