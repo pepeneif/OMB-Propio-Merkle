@@ -200,8 +200,8 @@ describe("all places", () => {
   it("never drags another place's row, nor takes a drop on one", async () => {
     mode.advanced = true;
     await shows(said([computer, cloud(), mini()]));
-    expect(q('[data-sidebar-bot-row="git"]')?.closest('[draggable="true"]'), "this computer's own rows move as ever").not.toBeNull();
-    for (const id of [`${MINI}:forge`, "cloud:atlas"]) expect(q(`[data-sidebar-bot-row="${id}"]`)?.closest('[draggable="true"]')).toBeNull();
+    expect(q('[data-sidebar-bot-row="git"] [data-bot-drag-handle="git"]'), "this computer's own rows move as ever").not.toBeNull();
+    for (const id of [`${MINI}:forge`, "cloud:atlas"]) expect(q(`[data-sidebar-bot-row="${id}"] [data-bot-drag-handle="${id}"]`)).toBeNull();
     expect(page.arrange).not.toHaveBeenCalled();
   });
 

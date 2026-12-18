@@ -10,7 +10,7 @@ import type { Message } from "@/state/store";
 import { isCancelledTranscriptRow } from "../../shared/client-cancel";
 import { isPureLeakedSystemHarnessMessage } from "../../shared/system-message-guard.ts";
 
-/** Simple mode's message text: 15/22, the size whose cap height matches the design. */
+/** Simple mode's message text: 17/25, the size whose cap height matches the design. */
 export const SIMPLE_BUBBLE_TEXT = "text-[17px] leading-[25px]";
 
 const SIMPLE_BUBBLE_SHAPE = `min-w-9 rounded-[18px] px-3.5 py-2.5 ${SIMPLE_BUBBLE_TEXT}`;

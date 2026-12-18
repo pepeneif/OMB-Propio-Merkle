@@ -165,6 +165,8 @@ describe("Simple's sidebar before anyone drags", () => {
   });
 
   it("keeps every row draggable in the icons-only rail, where the whole tile is the drag source", () => {
+    // The rail (density "icons") collapses the sidebar to bot tiles. sections.interactive is false there, so the
+    // arrange used to answer with no drag handles at all and the rail could not be reordered.
     setEdgePin("left", false);
     const icons = rows();
     expect(icons.length).toBeGreaterThan(0);
@@ -224,22 +226,31 @@ describe("dragging a bot", () => {
     expect(rows().every((props) => !props.botDrop && !props.botDragging)).toBe(true);
   });
 
-  it("drops on the lower half of a row to sit after it, reordering instead of starting a department", () => {
+  it("onto the middle of a bot puts both in a new department, named in place, and Enter keeps the name", () => {
     drag("cleo");
     row("atlas").botDrag!.row("atlas").onDragOver(at() as never);
-    expect(row("atlas").botDrop).toBe("after");
+    expect(row("atlas").botDrop).toBe("group");
     row("atlas").botDrag!.row("atlas").onDrop(at() as never);
-    expect(actions()).toEqual([{ type: "botsOrdered", botIds: ["atlas", "cleo", "bea"] }]);
-    expect(sections()).toEqual([BOTS_SECTION_ID, CHANNELS_SECTION_ID, userSectionId("Work")]);
+    expect(actions()).toEqual([]);
+    expect(sections()).toEqual([BOTS_SECTION_ID, CHANNELS_SECTION_ID, userSectionId("Work"), userSectionId(NEW_DEPARTMENT)]);
+    const naming = header(NEW_DEPARTMENT).naming!;
+    expect(naming.value).toBe("New department");
+    expect(naming.label).toBe("New department name");
+    expect(listed()).toEqual(["bea", "dodo", "echo", "atlas", "cleo"]);
+    naming.onCommit("  ");
+    expect(actions()).toEqual([
+      { type: "updateBot", botId: "atlas", patch: { section: "New department" } },
+      { type: "updateBot", botId: "cleo", patch: { section: "New department" } },
+    ]);
     expect(sections()).not.toContain(userSectionId(NEW_DEPARTMENT));
   });
 
-  it("names a department started from a bot's menu, giving it the first free name, and Escape puts the bot back", () => {
+  it("gives a new department the first free name, and Escape puts the bots back", () => {
     fixture.state = { ...fixture.state, sections: ["Work", "New department"] };
-    carried = transfer();
-    const menu = render().find((node) => node.type === BotContextMenu)!.props as unknown as { onNewSection: (botId: string) => void };
-    menu.onNewSection("cleo");
+    drag("cleo");
+    row("bea").botDrag!.row("bea").onDrop(at() as never);
     expect(header(NEW_DEPARTMENT).naming!.value).toBe("New department 2");
+    drag("atlas");
     const over = at();
     section(userSectionId(NEW_DEPARTMENT)).onDragOver(over as never);
     expect(over.preventDefault).not.toHaveBeenCalled();
@@ -331,11 +342,11 @@ describe("dragging a bot", () => {
     expect(actions()).toEqual([]);
   });
 
-  it("reorders the same in Advanced, where the bots' list has a heading", () => {
+  it("works the same in Advanced, where the bots' list has a heading", () => {
     fixture.advanced = true;
     drag("dodo");
     row("atlas").botDrag!.row("atlas").onDrop(at() as never);
-    expect(actions()).toEqual([{ type: "updateBot", botId: "dodo", patch: { section: "" } }, { type: "botsOrdered", botIds: ["atlas", "dodo", "bea", "cleo"] }]);
+    expect(header(NEW_DEPARTMENT).naming!.value).toBe("New department");
   });
 });
 

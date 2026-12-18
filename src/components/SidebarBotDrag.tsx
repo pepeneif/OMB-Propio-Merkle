@@ -111,7 +111,8 @@ export function useSidebarBotDrag({ dispatch, announce, onNamed, onRenamed, onEr
   };
   const rowDrop = (event: DragEvent<HTMLElement>, botId: string): BotDrop => {
     const box = event.currentTarget.getBoundingClientRect();
-    return { kind: "row", botId, place: botDropPlace(event.clientY - box.top, box.height) };
+    const canGroup = !latest.current.withinList && botListOf(latest.current.lists, botId) === "" && latest.current.route?.group !== false;
+    return { kind: "row", botId, place: botDropPlace(event.clientY - box.top, box.height, canGroup) };
   };
 
   controller.current ??= {

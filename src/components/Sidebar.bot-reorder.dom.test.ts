@@ -51,8 +51,9 @@ function fire(target: Element, type: string, transfer: ReturnType<typeof dataTra
   flushSync(() => target.dispatchEvent(event));
   return event;
 }
-/** The draggable element around a bot's row: the one carrying the drag handlers. */
-const dragHost = (id: string) => document.querySelector(`[data-sidebar-bot-row="${id}"]`)?.closest('[draggable="true"]') ?? null;
+/** The grip handle that starts a bot's drag, and the row that takes the drop. */
+const dragHandle = (id: string) => document.querySelector(`[data-sidebar-bot-row="${id}"] [data-bot-drag-handle="${id}"]`) ?? null;
+const dragRow = (id: string) => document.querySelector(`[data-sidebar-bot-row="${id}"]`) ?? null;
 
 beforeEach(() => {
   dispatch.mockReset();
@@ -64,8 +65,9 @@ beforeEach(() => {
   root = createRoot(host);
   // Each row 50px tall, one under another, so a drop on a row's lower edge lands after it.
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-    const rows = [...document.querySelectorAll('[draggable="true"]')];
-    const index = Math.max(0, rows.indexOf(this));
+    const rows = [...document.querySelectorAll("[data-sidebar-bot-row]")];
+    const row = this.matches("[data-sidebar-bot-row]") ? this : this.querySelector("[data-sidebar-bot-row]");
+    const index = Math.max(0, rows.indexOf(row as HTMLElement));
     return { top: index * 50, bottom: index * 50 + 50, height: 50, left: 0, right: 200, width: 200, x: 0, y: index * 50, toJSON: () => ({}) } as DOMRect;
   });
 });
@@ -79,7 +81,7 @@ afterEach(() => {
 const order = () => [...document.querySelectorAll<HTMLElement>("[data-sidebar-bot-row]")].map((row) => row.dataset.sidebarBotRow);
 /** Drags `moving` onto the top or bottom edge of `onto`'s row and lets go. */
 function dragOnto(moving: string, onto: string, edge: "top" | "bottom") {
-  const from = dragHost(moving), target = dragHost(onto);
+  const from = dragHandle(moving), target = dragRow(onto);
   expect(from, `${moving} is draggable`).not.toBeNull();
   expect(target, `${onto} is draggable`).not.toBeNull();
   const transfer = dataTransfer();

@@ -78,16 +78,19 @@ function fire(target: Element, type: string, carried: ReturnType<typeof transfer
   Object.defineProperty(event, "clientY", { value: clientY });
   flushSync(() => target.dispatchEvent(event));
 }
-const dragHost = (id: string) => q(`[data-sidebar-bot-row="${id}"]`)?.closest('[draggable="true"]') ?? null;
+const dragHandle = (id: string) => q(`[data-sidebar-bot-row="${id}"] [data-bot-drag-handle="${id}"]`);
+const dragRow = (id: string) => q(`[data-sidebar-bot-row="${id}"]`);
 /** Drags `moving` onto the lower edge of `onto`'s row and lets go. */
 /** Each draggable row 50px tall, one under another. */
 const rowBoxes = () => vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-  const rows = [...document.querySelectorAll('[draggable="true"]')], index = Math.max(0, rows.indexOf(this));
+  const rows = [...document.querySelectorAll("[data-sidebar-bot-row]")];
+  const row = this.matches("[data-sidebar-bot-row]") ? this : this.querySelector("[data-sidebar-bot-row]");
+  const index = Math.max(0, rows.indexOf(row as HTMLElement));
   return { top: index * 50, bottom: index * 50 + 50, height: 50, left: 0, right: 200, width: 200, x: 0, y: index * 50, toJSON: () => ({}) } as DOMRect;
 });
 /** Drags `moving` onto the middle of `onto`'s row, where a drop starts a department when the page allows it. */
 function dragOnto(moving: string, onto: string) {
-  const from = dragHost(moving)!, target = dragHost(onto)!, carried = transfer();
+  const from = dragHandle(moving)!, target = dragRow(onto)!, carried = transfer();
   fire(from, "dragstart", carried);
   const box = target.getBoundingClientRect();
   fire(target, "dragover", carried, box.top + box.height / 2);
@@ -95,7 +98,7 @@ function dragOnto(moving: string, onto: string) {
   fire(from, "dragend", carried);
 }
 function dragBelow(moving: string, onto: string) {
-  const from = dragHost(moving), target = dragHost(onto), carried = transfer();
+  const from = dragHandle(moving), target = dragRow(onto), carried = transfer();
   expect(from, `${moving} is draggable`).not.toBeNull();
   expect(target, `${onto} takes a drop`).not.toBeNull();
   fire(from!, "dragstart", carried);
@@ -289,7 +292,9 @@ describe("switch on: one list", () => {
     const fetched: string[] = [];
     vi.stubGlobal("fetch", (url: string, init?: RequestInit) => { fetched.push(`${init?.method ?? "GET"} ${url} ${String(init?.body ?? "")}`); return new Promise(() => {}); });
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      const rows = [...document.querySelectorAll('[draggable="true"]')], index = Math.max(0, rows.indexOf(this));
+      const rows = [...document.querySelectorAll("[data-sidebar-bot-row]")];
+      const row = this.matches("[data-sidebar-bot-row]") ? this : this.querySelector("[data-sidebar-bot-row]");
+      const index = Math.max(0, rows.indexOf(row as HTMLElement));
       return { top: index * 50, bottom: index * 50 + 50, height: 50, left: 0, right: 200, width: 200, x: 0, y: index * 50, toJSON: () => ({}) } as DOMRect;
     });
     await render(own);
@@ -319,8 +324,8 @@ describe("switch on: one list", () => {
     await render([bot("maus", { chiefOfStaff: true }), bot("scout", { title: "Open issues" }), bot("tech")]);
     expect(drawn()).toEqual(afterDrag);
     // There, this computer's rows stay where this computer keeps them; My Cloud's own bots are moved through main.
-    expect(dragHost("computer:git")).toBeNull();
-    expect(dragHost("scout")).not.toBeNull();
+    expect(dragHandle("computer:git")).toBeNull();
+    expect(dragHandle("scout")).not.toBeNull();
     // Its departments are this computer's: their menus belong to this computer's page.
     expect(q('[data-section="Finance"] [aria-haspopup="menu"]')).toBeNull();
   });
