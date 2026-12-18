@@ -241,7 +241,7 @@ export function SidebarFooterNav({
   );
 
   if (iconsOnly) {
-    if (collapsed) return null;
+    if (collapsed) return <nav data-tour="tools" aria-label={t("sidebar.tools")} className="flex flex-col items-center gap-0.5">{automationsRow}</nav>;
     return <nav data-tour="tools" aria-label={t("sidebar.tools")} className="flex max-h-[36dvh] flex-col items-center gap-0 overflow-y-auto overscroll-contain">{rows}</nav>;
   }
   return (

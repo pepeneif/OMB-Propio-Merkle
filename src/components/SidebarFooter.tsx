@@ -107,14 +107,13 @@ export function SidebarFooter({ density, simple = false, owner = null, archived,
   const automationsNeedYou = useAutomationsNeedYou();
   if (simple) return <SimpleSidebarFooter owner={owner} archived={archived} />;
   const icons = density === "icons";
-  const toolsOpen = !icons || !toolsCollapsed;
   return (
     <div className={cn(density === "icons" ? "flex flex-col items-center gap-0 px-2 pb-1 pt-0" : "px-3 pb-3 pt-2")}>
       {icons && <ToolsFoldButton collapsed={toolsCollapsed} alert={toolsCollapsed && automationsNeedYou} onToggle={onToggleTools} />}
-      {toolsOpen && <SidebarFooterNav density={density} collapsed={toolsCollapsed} onToggleCollapsed={onToggleTools} />}
+      <SidebarFooterNav density={density} collapsed={toolsCollapsed} onToggleCollapsed={onToggleTools} />
       {icons ? (
         <>
-          <SidebarPhoneButton density={density} onOpen={() => dispatch(phoneSettingsAction())} />
+          {!toolsCollapsed && <SidebarPhoneButton density={density} onOpen={() => dispatch(phoneSettingsAction())} />}
           <div className="flex flex-col items-center justify-center gap-[2px]">
             <UpdateIndicator />
             <SidebarProfileMenu iconOnly />

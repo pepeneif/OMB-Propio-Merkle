@@ -228,10 +228,11 @@ describe("Tools header", () => {
     expect(render("comfortable", { collapsed: true }).html).not.toContain('data-testid="section-alert"');
   });
 
-  it("hides the icon rows when the shared Tools section is collapsed", () => {
+  it("keeps only Automations when the shared Tools section is collapsed on the icon rail", () => {
     fixture.advanced = true;
     const { html } = render("icons", { collapsed: true });
-    for (const id of ["automations", "team-map", "published-apps", "apps"]) {
+    expect(html).toContain('data-sidebar-nav="automations"');
+    for (const id of ["team-map", "published-apps", "apps"]) {
       expect(html).not.toContain(`data-sidebar-nav="${id}"`);
     }
     expect(html).not.toContain(">Tools<");

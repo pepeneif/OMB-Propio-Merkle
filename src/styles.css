@@ -292,7 +292,7 @@
 }
 :root[data-chat-text-size="large"] {
   --chat-text-font-size: 17px;
-  --chat-text-line-height: 24px;
+  --chat-text-line-height: 25px;
 }
 
 :root {
