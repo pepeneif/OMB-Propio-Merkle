@@ -125,7 +125,7 @@ export function SidebarFooter({ density, simple = false, owner = null, archived,
           <CloudRoomCard />
           <CloudUsageCard />
           <StorageNotice className="px-2" />
-          <div className="flex items-center gap-1 not-first:mt-3">
+          <div className="flex items-center gap-1 px-1 not-first:mt-2">
             <div className="min-w-0 flex-1">
               <SidebarProfileMenu />
             </div>

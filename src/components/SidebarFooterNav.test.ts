@@ -178,7 +178,7 @@ describe("sidebar footer places", () => {
   it("draws icons with tooltips in the avatars-only density", () => {
     fixture.advanced = true;
     const { html } = render("icons");
-    for (const label of ["Automations", "Triggers", "Team map"]) {
+    for (const label of ["Automations", "Team map"]) {
       expect(html).toContain(`aria-label="${label}" title="${label}"`);
       expect(html).not.toContain(`>${label}</span>`);
     }
@@ -192,7 +192,7 @@ describe("Tools header", () => {
     expect(html).toContain(">Tools<");
     expect(html).toContain('aria-expanded="true"');
     expect(html.indexOf(">Tools<")).toBeLessThan(html.indexOf('data-sidebar-nav="automations"'));
-    for (const id of ["automations", "triggers", "team-map"]) expect(html).toContain(`data-sidebar-nav="${id}"`);
+    for (const id of ["automations", "team-map"]) expect(html).toContain(`data-sidebar-nav="${id}"`);
   });
 
   it("keeps the Tools label and hides the rows when collapsed", () => {
@@ -200,7 +200,7 @@ describe("Tools header", () => {
     const { html } = render("comfortable", { collapsed: true });
     expect(html).toContain(">Tools<");
     expect(html).toContain('aria-expanded="false"');
-    for (const id of ["automations", "triggers", "team-map"]) expect(html).not.toContain(`data-sidebar-nav="${id}"`);
+    for (const id of ["automations", "team-map"]) expect(html).not.toContain(`data-sidebar-nav="${id}"`);
   });
 
   it("toggles through the header", () => {
@@ -284,7 +284,7 @@ describe("toolbar tools layout", () => {
   it("toolbar renders the places as icon buttons with labels", () => {
     fixture.advanced = true;
     const { html } = render("comfortable", { toolsLayout: "toolbar" });
-    expect(html).toContain('class="flex flex-row gap-1"');
+    expect(html).toContain("grid-cols-[repeat(auto-fit,minmax(46px,1fr))]");
     expect(html).not.toContain("flex-col");
     for (const label of ["Automations", "Triggers", "Team map"]) {
       expect(html).toContain(`aria-label="${label}" title="${label}"`);
@@ -299,6 +299,8 @@ describe("toolbar tools layout", () => {
     expect(html).toContain('data-tour="tools"');
     expect(html).toMatch(/data-tour="nav-automations" data-sidebar-nav="automations"/);
     expect(html).toMatch(/data-tour="team-tools" data-sidebar-nav="team-map"/);
+    expect(html).toContain('data-sidebar-nav="published-apps"');
+    expect(html.indexOf('data-sidebar-nav="published-apps"')).toBeGreaterThan(html.indexOf('data-sidebar-nav="team-map"'));
     const place = (id: string) => {
       const at = html.indexOf(`data-sidebar-nav="${id}"`);
       const next = html.indexOf("data-sidebar-nav=", at + 1);
@@ -327,15 +329,15 @@ describe("toolbar tools layout", () => {
     fixture.advanced = true;
     const rows = render("icons").html;
     expect(render("icons", { toolsLayout: "toolbar" }).html).toBe(rows);
-    expect(rows).toContain('class="flex flex-col items-center gap-0"');
+    expect(rows).toContain('class="flex max-h-[36dvh] flex-col items-center gap-0 overflow-y-auto overscroll-contain"');
   });
 
-  it("rows layout renders exactly as before", () => {
+  it("uses scrollable rows by default and with the rows preference", () => {
     fixture.advanced = true;
     const unset = render("comfortable").html;
     expect(render("comfortable", { toolsLayout: "rows" }).html).toBe(unset);
     expect(unset).toContain('<div data-tour="tools">');
-    expect(unset).toContain('<nav aria-label="Tools" class="flex flex-col gap-0.5">');
+    expect(unset).toContain('<nav aria-label="Tools" class="max-h-[30dvh] overflow-y-auto overscroll-contain flex flex-col gap-0.5">');
     expect(unset).not.toContain("flex-row");
     for (const label of ["Automations", "Triggers", "Team map"]) {
       expect(unset).toContain(`>${label}</span>`);

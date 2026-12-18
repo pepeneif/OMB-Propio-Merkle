@@ -14,7 +14,7 @@ import type { ApprovalChoice } from "./thread-approval";
  * The start of Advanced mode's footer under the field: one + holding every tool, the model, and a chip only for what
  * this conversation changes: Work until done while it is on, an approval level other than the bot's own, a pinned place.
  */
-export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient, onAttach, goal, teach, approval, callBotId, onPin, onSetup, canSetup, onEmoji, emojiDisabled, onEmojiOpen }: {
+export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient, onAttach, goal, showAndTellBotId, approval, callBotId, onPin, onSetup, canSetup, onEmoji, emojiDisabled, onEmojiOpen }: {
   profile?: Bot;
   /** The bot as this conversation runs it; undefined in a room. */
   bot?: Bot;
@@ -23,7 +23,8 @@ export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient
   remoteClient: boolean;
   onAttach: () => void;
   goal?: { on: boolean; onToggle: () => void; solo?: boolean };
-  teach?: () => void;
+  /** The bot Show and tell points for: one bot's own conversation, never a room's. */
+  showAndTellBotId?: string;
   approval?: ApprovalChoice;
   callBotId?: string;
   onPin: (surface: Place | null) => void;
@@ -38,9 +39,9 @@ export function ComposerAdvancedTools({ profile, bot, task, locked, remoteClient
   const place = bot && !remoteClient ? { bot, task, disabled: Boolean(bot.busy), onPin } : undefined;
   const ownLevel = approval && profile && bot && approvalModeFor(bot) !== approvalModeFor(profile);
   return (
-    <div data-composer-tools className="flex min-w-0 flex-wrap items-center gap-1">
+    <div data-composer-tools className="flex min-w-0 max-w-full flex-1 flex-wrap items-center gap-1">
       {!locked && (
-        <PhonePlus quiet attachInMenu={false} onAttach={onAttach} goal={goal} teach={teach} callBotId={callBotId}
+        <PhonePlus quiet attachInMenu={false} onAttach={onAttach} goal={goal} showAndTellBotId={showAndTellBotId} callBotId={callBotId}
           approval={approval && bot && { name: bot.name, choice: approval }} place={place} />
       )}
       {bot && (isPlaceId(bot.id) ? <PlacedModelPill bot={bot} quiet /> : <ModelPicker key={bot.threadId} bot={bot} threadId={bot.threadId} quiet />)}
