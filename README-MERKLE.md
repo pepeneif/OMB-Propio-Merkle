@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.210 + el port propio** en alfa (imagen `v0.1.210-cos-r3`) y **v0.1.171 + parches 022–032**
+> **v0.1.210 + el port propio** en alfa (imagen `v0.1.210-cos-r4`) y **v0.1.171 + parches 022–032**
 > en beta (imagen `v0.1.171-cos-r11`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,14 +9,14 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v210-cos`**, commit `58192a2be2`, lo que corre **alfa** (`v0.1.210-cos-r3`).
+- **Estado vigente:** rama **`merkle/v210-cos`**, commit `1cba2f1924`, lo que corre **alfa** (`v0.1.210-cos-r4`).
 - **Beta:** rama `merkle/v171-p0008` → `f47143010`, imagen `openmausbot:v0.1.171-cos-r11`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v210-cos`** (`58192a2be2`) = **estado vigente en alfa**: v0.1.210 + el port propio (139 archivos, +3,076/−540; 46 conflictos: 19 idiomas y 27 código/pruebas), con r1, r2 y r3.
+- **`merkle/v210-cos`** (`1cba2f1924`) = **estado vigente en alfa**: v0.1.210 + el port propio (139 archivos, +3,076/−540; 46 conflictos: 19 idiomas y 27 código/pruebas), con r1, r2, r3 y r4.
 - **`merkle/v201-cos`** (`0617269cd`) = anterior de alfa: v0.1.201 + el port propio (25 conflictos: 19 idiomas y 6 de código).
 - **`merkle/v200-cos`** (`6ff61c480`) = anterior de alfa: v0.1.200 + el port propio, con la r2 (Inbox fuera de la columna) y la r3 (riel colapsado).
 - **`merkle/v199-cos`** (`b267ea008`) = anterior de alfa: v0.1.199 + el port propio.
@@ -34,7 +34,7 @@ modificaciones y la bitácora.
 
 ## La línea v0.1.210 (alfa, 2026-12-18)
 
-Árbol `/home/pepeneif/m210`, rama `merkle/v210-cos` (HEAD **`58192a2be2`**), desde **`v0.1.210`**
+Árbol `/home/pepeneif/m210`, rama `merkle/v210-cos` (HEAD **`1cba2f1924`**), desde **`v0.1.210`**
 (`5d8e98c0f3`, 2026-12-17 18:04 UTC). Sobre la 201 son **479 commits, 2,734 archivos,
 +135,965/−17,013**. El port propio sobre el tag son **139 archivos, +3,076/−540** y **46 conflictos**
 resueltos (19 catálogos de idioma y 27 archivos de código/pruebas). `typecheck` RC=0, `i18n:check`
@@ -45,12 +45,15 @@ resueltos (19 catálogos de idioma y 27 archivos de código/pruebas). `typecheck
 | `a5a14152b1` | `v0.1.210-cos-r1` (`fb3ffa7969b8`, 2.24 GB) | La v0.1.210 con todo el linaje propio (Skill Burger, `bbl-`, reply-to en blanco, cabecera A17, `MESSAGE_PAGE_SIZE = 50`, 030/031/032, emojis) |
 | `e273b7be39` | `v0.1.210-cos-r2` (`8c7255f9297d`, 2.24 GB) | 9 archivos, +53/−33: pruebas del port al asa `[data-bot-drag-handle]` y al diseño de burbujas 17/25 con `bg-card`; restaura el departamento por drop (`botDropPlace` / `SidebarBotDrag`) |
 | `58192a2be2` | `v0.1.210-cos-r3` (`07c61b7cad91`, 2.24 GB) | 4 archivos, +7/−7: en Avanzado, `Chat text size: Large` con interlineado de 25 px (de 24) y, con la columna colapsada y Tools plegadas, solo el ícono de Automations en vez de Device status |
+| `1cba2f1924` | `v0.1.210-cos-r4` (`c515493ccb09`, 2.24 GB) | 5 archivos, +25/−1: el shim de ssh respeta `ControlPath=none`/`ControlMaster=no` y el túnel del escritorio vivo añade `ControlMaster=no`; arregla `SSH viewer tunnel exited 0` al abrir la VM desde la UI, y sube el ratchet de `server/vps-computer.ts` de 1,458 a 1,460 líneas |
 
-Alfa healthy desde el 2026-12-18 20:04:20 UTC, 0 reinicios, doctor 11, `problems: []`. Formato de
-datos: escribe 2 y lee 3, igual que la 201; volver a la 201 es solo cambio de imagen. Rollback:
-`~/revertir-r210-r3.sh` → r2 y `~/revertir-r210-r2.sh` → 201-r2. Los `.patch` están en
-`versiones-omb/parches/v210/` (`v210-r1-port-completo.patch`,
-`v210-r2-pruebas-asa-y-departamento.patch`, `v210-r3-interlinea-y-automations.patch`).
+Alfa healthy con la r4 desde el 2026-12-25 16:05:56 UTC, 0 reinicios, `problems: []`; la r4 se
+verificó en vivo con `join` 200, `desktop-viewer` 200 y `vnc.html` 200. Formato de datos: escribe 2
+y lee 3, igual que la 201; volver a la 201 es solo cambio de imagen. Rollback:
+`~/revertir-r210-r4.sh` → r3, `~/revertir-r210-r3.sh` → r2 y `~/revertir-r210-r2.sh` → 201-r2.
+Los `.patch` están en `versiones-omb/parches/v210/` (`v210-r1-port-completo.patch`,
+`v210-r2-pruebas-asa-y-departamento.patch`, `v210-r3-interlinea-y-automations.patch`,
+`v210-r4-tunel-escritorio.patch`).
 
 ## La línea v0.1.200 (alfa, 2026-12-09)
 
