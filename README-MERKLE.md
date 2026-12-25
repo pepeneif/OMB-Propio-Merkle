@@ -1,8 +1,8 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.210 + el port propio** en alfa (imagen `v0.1.210-cos-r4`) y **v0.1.171 + parches 022–032**
-> en beta (imagen `v0.1.171-cos-r11`).
+> **v0.1.210 + el port propio** en alfa (imagen `v0.1.210-cos-r4`) y **v0.1.171 + parches 022–033**
+> en beta (imagen `v0.1.171-cos-r12`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
 el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia con nuestras
@@ -10,7 +10,7 @@ modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
 - **Estado vigente:** rama **`merkle/v210-cos`**, commit `1cba2f1924`, lo que corre **alfa** (`v0.1.210-cos-r4`).
-- **Beta:** rama `merkle/v171-p0008` → `f47143010`, imagen `openmausbot:v0.1.171-cos-r11`.
+- **Beta:** rama `merkle/v171-p0008` → `0399246e41`, imagen `openmausbot:v0.1.171-cos-r12`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
@@ -25,7 +25,7 @@ modificaciones y la bitácora.
 - **`merkle/v187-cos`** (`3688a971e`) = anterior: v0.1.187 + el port propio (r1).
 - **`merkle/v181-cos`** (`2ff798d87`) = anterior: v0.1.181 + el port propio (r1).
 - **`merkle/v180-cos`** (`807e187f5`) = anterior: v0.1.180 + el port propio + r2 a r5.
-- **`merkle/v171-p0008`** (`f47143010`) = **lo que corre beta**: v0.1.171 + 022–032.
+- **`merkle/v171-p0008`** (`0399246e41`) = **lo que corre beta**: v0.1.171 + 022–033.
 - **`merkle/v171-cos-r10`** (`e2cc7b13b`) = anterior: v0.1.171 + 022–031. Rollback de beta.
 - `merkle/v170-cos` (`9947747aa`) = anterior (v0.1.170 + 022 + 023 + gate).
 - `merkle/v169-cos` (`d040e854`) = v0.1.169 + parches 001–022 + cosméticos + riel.
@@ -154,6 +154,7 @@ El árbol `~/omb-171-cos` parte de `2799c92e9` (*bump version to 0.1.171*, upstr
 | `1890c4b63` | **030** — escritorio del VPS: multiplexado SSH por línea de comandos, concesión persistida y prueba perezosa |
 | `e2cc7b13b` | **031** — compactación: presupuesto del resumen de 6,000 → 24,000 bytes |
 | `f47143010` | **032** — al compactar se retira la lectura vieja del contexto y el segundo clic avisa en vez de callarse |
+| `0399246e41` | **033** — el túnel del escritorio vivo no hereda el `ControlMaster` del shim ssh; arregla `SSH viewer tunnel exited 0` y sube el ratchet de `server/vps-computer.ts` de 1,466 a 1,468 |
 
 Los `.patch` uno por uno están en `versiones-omb/parches/v171/` del sitio de datos
 (`data.merkle.space/reportes/versiones-omb/parches/v171/`) y en `/home/pepeneif/omb-upgrade-docs/patches/v171/`.
@@ -172,6 +173,7 @@ Los `.patch` uno por uno están en `versiones-omb/parches/v171/` del sitio de da
 | 030 | `setup.computer` de 6,035–6,537 ms a 195–906 ms: `ControlMaster` forzado en la línea de comandos, concesión persistida con sonda y prueba perezosa del escritorio |
 | 031 | `MAX_SUMMARY_BYTES` 6,000 → 24,000 y `DEFAULT_REBUILD_BYTES` 24,000 → 50,000; recortes consecutivos agrupados |
 | 032 | Al compactar se retira la lectura vieja del contexto (el chip deja de repetir el % previo) y el segundo clic avisa en vez de callarse |
+| 033 | El shim de ssh respeta `ControlPath=none`/`ControlMaster=no` y el túnel del escritorio vivo añade `ControlMaster=no`; abrir la VM desde la UI deja de fallar con `SSH viewer tunnel exited 0` |
 
 ## Verificación
 
@@ -184,8 +186,8 @@ Los `.patch` uno por uno están en `versiones-omb/parches/v171/` del sitio de da
 - **v0.1.171:** `tsc --noEmit` limpio, `pre-push` con **128 guards** en verde y turno real con navegador.
 - Alfa corre `openmausbot:v0.1.192-cos-r6` (`4cbdeef23c84`, 2.1 GB) sana desde el
   2026-12-02 14:08:03 UTC, health `0.1.192` y `problems: []`.
-- Beta corre `openmausbot:v0.1.171-cos-r11` (`cef9c6fa0cf5`, 3.35 GB) sana desde el
-  2026-11-25 08:22:17 UTC, health `0.1.171` y `problems: []`.
+- Beta corre `openmausbot:v0.1.171-cos-r12` (`1c4c0b960e87`, 3.35 GB) sana desde el
+  2026-12-25 16:32:23 UTC, 0 reinicios, health `0.1.171` y `problems: []`; la r11 (`cef9c6fa0cf5`) queda como rollback.
 - `context.compactAt`: **150,000** en alfa y **60,000** en beta.
 
 ## Lo que hay que saber al instalar estas imágenes
@@ -209,5 +211,5 @@ Los `.patch` uno por uno están en `versiones-omb/parches/v171/` del sitio de da
   sin tocar el volumen: todas leen y escriben formato de datos 2.
 - Alfa de la 180 a la 171: `/home/pepeneif/revertir-r180.sh` (restaura `alfa_data-clean.tar.zst` y borra
   `data-format.json`).
-- Beta: `/home/pepeneif/revertir-r11.sh` (compose a `r10`); más atrás, `revertir-r10.sh` y `revertir-r8.sh`;
+- Beta: `/home/pepeneif/revertir-r171-r12.sh` (compose a `r11`); más atrás, `revertir-r11.sh` (a `r10`), `revertir-r10.sh` y `revertir-r8.sh`;
   y el compose `deploy-v165/docker-compose.yml.bak-pre-r3b-20261118T031927Z` → `v0.1.169-r3b`.
