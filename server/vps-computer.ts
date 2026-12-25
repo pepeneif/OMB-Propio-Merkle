@@ -305,6 +305,8 @@ export function vpsSshTunnelArgs(alias: string, localPort: number, privateIp: st
     "-o",
     "PermitLocalCommand=no",
     "-o",
+    "ControlMaster=no",
+    "-o",
     "ControlPath=none",
     "-o",
     "ServerAliveInterval=30",

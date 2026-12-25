@@ -60,6 +60,19 @@ describe.skipIf(process.platform === "win32")("VPS SSH connection sharing on POS
     expect(prepareVpsSsh(data, `${fakeBin}:/usr/bin`, "darwin")).toEqual(setup);
   });
 
+  it("keeps connection sharing off when a caller explicitly turns it off, as the live desktop tunnel does", () => {
+    const data = scratch(), fakeBin = scratch();
+    const realSsh = join(fakeBin, "ssh");
+    writeFileSync(realSsh, "#!/bin/sh\nprintf '%s\\n' \"$@\"\n"); chmodSync(realSsh, 0o755);
+    prepareVpsSsh(data, `${fakeBin}:/usr/bin`, "linux");
+    const shim = join(data, "ssh", "bin", "ssh");
+    const tunnel = spawnSync(shim, ["-N", "-o", "ControlPath=none", "vps-omb"], { encoding: "utf8" });
+    expect(tunnel.stdout).not.toContain("ControlMaster=auto");
+    expect(tunnel.stdout).toContain("ControlPath=none");
+    const docker = spawnSync(shim, ["info"], { encoding: "utf8" });
+    expect(docker.stdout).toContain("ControlMaster=auto");
+  });
+
   it("never picks its own shim as the real ssh, and leaves PATH alone when no ssh exists", () => {
     const data = scratch();
     mkdirSync(join(data, "ssh", "bin"), { recursive: true });
