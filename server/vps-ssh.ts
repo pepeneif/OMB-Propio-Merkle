@@ -86,10 +86,18 @@ export function prepareVpsSsh(dataDir: string, pathValue: string, platform: Node
   // "ControlPath none") beats this file's `Host *`. Command-line -o is applied after every file and so
   // restores the sharing that block turned off; without it every docker call paid a full handshake.
   const controlPath = join(controlDir.replace(/%/g, "%%"), "cm-%C");
+  // ssh keeps the first -o it reads, so the sharing options must not be prepended to a caller that
+  // explicitly turns sharing off (the live-desktop tunnel passes ControlPath=none).
   const shim = [
     "#!/bin/sh",
     "# Written by OpenMausBot. docker's SSH transport finds this ssh first, so",
     "# docker commands share one connection; -o wins over the person's own Host block.",
+    "# A caller asking for no sharing (the live-desktop tunnel) keeps its request.",
+    "for arg in \"$@\"; do",
+    "  case \"$arg\" in",
+    `    ControlMaster=no|ControlPath=none|-oControlMaster=no|-oControlPath=none) exec ${shellQuote(realSsh)} -F ${shellQuote(configPath)} "$@";;`,
+    "  esac",
+    "done",
     `exec ${shellQuote(realSsh)} -F ${shellQuote(configPath)} -o ControlMaster=auto -o ${shellQuote(`ControlPath=${controlPath}`)} -o ControlPersist=10m "$@"`,
     "",
   ].join("\n");
