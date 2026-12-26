@@ -51,12 +51,12 @@ describe("phone web app installation assets", () => {
     expect(viewport).not.toMatch(/user-scalable=no|maximum-scale=1/);
   });
 
-  it("keeps the tab icon a small PNG, since every browser downloads it on a cold load", () => {
+  it("keeps our own SVG robot as the tab icon, as on beta", () => {
     const icon = head.querySelector('link[rel="icon"]');
-    expect(icon?.getAttribute("type")).toBe("image/png");
-    const png = readFileSync(new URL(`public${icon?.getAttribute("href")}`, root));
-    expect(png.subarray(0, 8)).toEqual(pngSignature);
-    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([128, 128]);
-    expect(png.length).toBeLessThan(20_000);
+    expect(icon?.getAttribute("type")).toBe("image/svg+xml");
+    expect(icon?.getAttribute("href")).toBe("/app-icon.svg");
+    const svg = readFileSync(new URL(`public${icon?.getAttribute("href")}`, root), "utf8");
+    expect(svg.startsWith("<svg")).toBe(true);
+    expect(svg.length).toBeLessThan(20_000);
   });
 });
