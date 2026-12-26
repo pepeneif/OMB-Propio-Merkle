@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.210 + el port propio** en alfa (imagen `v0.1.210-cos-r4`) y **v0.1.171 + parches 022–033**
+> **v0.1.221 + el port propio** en alfa (imagen `v0.1.221-cos-r1`) y **v0.1.171 + parches 022–033**
 > en beta (imagen `v0.1.171-cos-r12`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,14 +9,16 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v210-cos`**, commit `1cba2f1924`, lo que corre **alfa** (`v0.1.210-cos-r4`).
+- **Estado vigente:** rama **`merkle/v221-cos`**, commit `d2a01d4ec0`, lo que corre **alfa** (`v0.1.221-cos-r1`).
 - **Beta:** rama `merkle/v171-p0008` → `0399246e41`, imagen `openmausbot:v0.1.171-cos-r12`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v210-cos`** (`1cba2f1924`) = **estado vigente en alfa**: v0.1.210 + el port propio (139 archivos, +3,076/−540; 46 conflictos: 19 idiomas y 27 código/pruebas), con r1, r2, r3 y r4.
+- **`merkle/v221-cos`** (`d2a01d4ec0`) = **estado vigente en alfa**: v0.1.221 + el port propio (159 archivos, +3,575/−597 sobre el tag; 5 conflictos), con r1.
+- **`merkle/v220-cos`** (`3227dda3bc`) = anterior de alfa: v0.1.220 + el port propio (147 archivos, +3,162/−575 en la r1; 5 conflictos), con r1 a r7.
+- **`merkle/v210-cos`** (`1cba2f1924`) = anterior de alfa: v0.1.210 + el port propio (139 archivos, +3,076/−540; 46 conflictos: 19 idiomas y 27 código/pruebas), con r1, r2, r3 y r4.
 - **`merkle/v201-cos`** (`0617269cd`) = anterior de alfa: v0.1.201 + el port propio (25 conflictos: 19 idiomas y 6 de código).
 - **`merkle/v200-cos`** (`6ff61c480`) = anterior de alfa: v0.1.200 + el port propio, con la r2 (Inbox fuera de la columna) y la r3 (riel colapsado).
 - **`merkle/v199-cos`** (`b267ea008`) = anterior de alfa: v0.1.199 + el port propio.
@@ -32,7 +34,53 @@ modificaciones y la bitácora.
 - `merkle/v169-port`, `merkle/v169-mcpgate`, `merkle/v167-port`, `merkle/v165-port`, `merkle/v153-port`,
   `merkle/port-v143`, `base-v0.1.140` = etapas anteriores, conservadas como historia.
 
-## La línea v0.1.210 (alfa, 2026-12-18)
+## La línea v0.1.221 (alfa, 2026-12-26)
+
+Árbol `/home/pepeneif/m221`, rama `merkle/v221-cos` (HEAD **`d2a01d4ec0`**), desde **`v0.1.221`**
+(`b218b09c8f`, 2026-12-26 17:50 UTC). Sobre la 220 son **437 commits, 747 archivos,
++18,894/−7,146**. La release concentra el trabajo del **teléfono emparejado** (bots, equipos, rooms,
+departamentos, colas, automatizaciones, apps conectadas, MCP, computadoras cloud, voz y push) y varios
+arreglos de archivado, planes de room, búsqueda y sesión. El port propio sobre el tag son **159
+archivos, +3,575/−597** con **5 conflictos** resueltos (ratchet, `ChatView.tsx`, `Sidebar.tsx`,
+`SidebarFooterNav.test.ts`, `en.json`). `typecheck` RC=0, `i18n:check` 21 idiomas / 15,766 cadenas,
+ratchet y oxlint en verde, **153 pruebas dirigidas** en verde.
+
+| Commit | Imagen | Qué trae |
+|---|---|---|
+| `d2a01d4ec0` | `v0.1.221-cos-r1` (`9273ab759075`, 2.26 GB) | Merge de v0.1.221 sobre `merkle/v220-cos` (r7): todo el linaje propio de la v220-r7 + el trabajo de la v221 |
+
+Alfa healthy con la r1 desde el 2026-12-26 22:22:43 UTC, 0 reinicios, doctor 12, `problems: []`.
+Formato de datos: escribe 2 y lee 3, igual que la 220; volver a la 220 es solo cambio de imagen.
+Rollback: `~/revertir-r221-r1.sh` → `v0.1.220-cos-r7` (`377c1afb45aa`). El `.patch` está en
+`versiones-omb/parches/v221/` (`v221-r1-port-completo.patch`).
+
+## La línea v0.1.220 (anterior, 2026-12-26)
+
+Árbol `/home/pepeneif/m220`, rama `merkle/v220-cos` (HEAD **`3227dda3bc`**), desde **`v0.1.220`**
+(`3a15513fa9`, 2026-12-26 09:52 UTC). Sobre la 210 son **1,178 commits, 3,979 archivos,
++333,316/−35,381**. El port propio sobre el tag son **147 archivos, +3,162/−575** en la r1
+(**5 conflictos**: ratchet, `ChatView.tsx`, `Sidebar.tsx`, `SidebarFooterNav.test.ts`, `en.json`) y
+**159 archivos, +3,590/−612** en el tip. `typecheck` RC=0, `i18n:check` 21 idiomas / 15,766 cadenas,
+ratchet y oxlint en verde, **153 pruebas dirigidas** en verde en el tip.
+
+| Commit | Imagen | Qué trae |
+|---|---|---|
+| `c413c81321` | `v0.1.220-cos-r1` (`f434ffa117f4`, 2.26 GB) | La v0.1.220 con todo el linaje propio (Skill Burger, `bbl-`, reply-to en blanco, cabecera A17, `MESSAGE_PAGE_SIZE = 50`, 030/031/032/033, emojis) |
+| `7ec944321a` | `v0.1.220-cos-r2` (`338cf0d95312`, 2.26 GB) | 4 archivos, +9/−9: favicon SVG propio (robot Atelier) como beta |
+| `5d47bec5fa` | `v0.1.220-cos-r3` (`b2feecd59e4c`, 2.26 GB) | 7 archivos, +147/−31: pastilla del bot solo nombre con el lápiz dentro; pastilla de hilos con Pin / New conversation / About en pie fijo; sin botón New thread en la cabecera |
+| `28ef9e5ef6` | `v0.1.220-cos-r4` (`5d27542cb883`, 2.26 GB) | 9 archivos, +304/−40: pastilla de hilos solo con New conversation en el pie; arrastrar un bot sobre la lista del calendario lo reacomoda y guarda el orden; nombre del bot a 15 px semibold como beta |
+| `c689ad220d` | `v0.1.220-cos-r5` (`0e15de34066e`, 2.26 GB) | 2 archivos, +3/−3: el icono Automations de la columna izquierda abre el calendario por defecto |
+| `c5f97c2897` | `v0.1.220-cos-r6` (`acea4601aa56`, 2.26 GB) | 5 archivos, +28/−17: pastilla del bot de ancho fijo centrada en el nombre; panel de pasos (Skill Burger) hasta el ancho de la pantalla |
+| `3227dda3bc` | `v0.1.220-cos-r7` (`377c1afb45aa`, 2.26 GB) | 2 archivos, +2/−2: el espacio izquierdo de la pastilla del bot baja 30% (`38 px` → `27 px`), nombre centrado |
+
+La r7 quedó healthy en alfa desde el 2026-12-26 21:44:45 UTC, 0 reinicios, doctor 12, `problems: []`.
+r2 y r5 se construyeron pero no se cortaron solas; entraron a alfa con r3 y r6. Formato de datos:
+escribe 2 y lee 3, igual que la 210; volver a la 210 es solo cambio de imagen. Rollback:
+`~/revertir-r220-r7.sh` → r6, `~/revertir-r220-r6.sh` → r5, `~/revertir-r220-r4.sh` → r3,
+`~/revertir-r220-r3.sh` → r1 y `~/revertir-r220-r1.sh` → 210-r4. Los `.patch` están en
+`versiones-omb/parches/v220/` (`v220-r1-port-completo.patch` a `v220-r7-pastilla-margen-izq.patch`).
+
+## La línea v0.1.210 (anterior, 2026-12-18)
 
 Árbol `/home/pepeneif/m210`, rama `merkle/v210-cos` (HEAD **`1cba2f1924`**), desde **`v0.1.210`**
 (`5d8e98c0f3`, 2026-12-17 18:04 UTC). Sobre la 201 son **479 commits, 2,734 archivos,
