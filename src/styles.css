@@ -4956,9 +4956,9 @@ button:disabled.bg-danger {
 .burger-fold[data-folded="true"] { grid-template-rows: 0fr; opacity: 0; }
 .burger-fold > ol, .burger-fold > div { overflow: hidden auto; min-width: 0; }
 .burger-fold { grid-template-columns: minmax(0, 1fr); }
-/* The card takes the bubble's own width limit, but still shrinks with its
-   column on a narrow pane, as it did when its width was a fixed class. */
-.burger-fold.bbl-run { width: min(var(--bubble-run, 21rem), 100%); max-width: 100%; }
+/* Merkle (r6): the card can grow past the chat column up to the screen, so its
+   handle lets the person widen it all the way when they drag. */
+.burger-fold.bbl-run { width: min(var(--bubble-run, 21rem), calc(100vw - 1rem)); max-width: calc(100vw - 1rem); }
 /* Rows that open to show more (a finished run's steps, its inputs and outcome, a step's replies) keep the landing glow
    but not the drop's height cap. */
 .burger-layer.burger-open { animation: burger-land 1100ms ease-out 180ms both; }

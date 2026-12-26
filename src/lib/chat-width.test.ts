@@ -85,6 +85,13 @@ describe("chat width", () => {
     return Math.min(px(token("chat-bubble-max")), px(token("chat-bubble-pct")), columnPx - px(token("chat-bubble-inset")));
   }
 
+  it("lets the steps card widen past the chat column up to the screen", () => {
+    const rule = css.match(/\.burger-fold\.bbl-run\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(rule).toMatch(/width:\s*min\(var\(--bubble-run, 21rem\), calc\(100vw - 1rem\)\)/);
+    expect(rule).toMatch(/max-width:\s*calc\(100vw - 1rem\)/);
+    expect(rule).not.toMatch(/100%/);
+  });
+
   it("keeps Full width ahead of Standard in a thread opened beside the chat", () => {
     const beside = 440;
     expect(simpleBubbleCap("full", beside)).toBeGreaterThan(simpleBubbleCap("standard", beside) + 40);

@@ -101,11 +101,16 @@ it("beside the threads pill is only the bot name (opens its panel) with the rena
   expect(classesOf(pillBox)).toEqual(expect.arrayContaining(["h-9", "bg-raised/60"]));
   const name = markup.match(/<button[^>]*data-chathead-name[^>]*>/)![0];
   expect(name).toContain('aria-label="Open Rooms&#x27;s profile"');
+  expect(classesOf(name)).toEqual(expect.arrayContaining(["justify-center", "ps-[38px]", "pe-1.5"]));
   expect(markup).toMatch(/data-chathead-name[^>]*>.*?<span[^>]*class="[^"]*text-\[15px\][^"]*font-semibold/);
   const renameAt = markup.indexOf("data-chathead-rename");
   expect(renameAt).toBeGreaterThan(markup.indexOf("data-chathead-pill"));
   const pillEnd = markup.indexOf("</div>", renameAt);
   expect(renameAt).toBeLessThan(pillEnd);
+  // A busy bot used to add a zero-basis "working" span and its gap, changing the pill width.
+  const busy = pill({ ...bot("own", "Quarter numbers"), busy: true } as Bot, null, undefined, false, { onRename: vi.fn(), pickerBeside: true });
+  expect(busy).not.toContain("data-chathead-working");
+  expect(busy.match(/<button[^>]*data-chathead-name[^>]*>/)![0]).toBe(name);
 });
 
 it("offers a rename pencil beside the pill only when it may rename", () => {

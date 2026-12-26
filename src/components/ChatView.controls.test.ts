@@ -261,9 +261,15 @@ describe("header name", () => {
         return markup.slice(start, markup.indexOf("data-chathead-status", start));
       };
       expect(pillOf(busyMarkup)).not.toContain("animate-status-pulse");
-      // v220's ChatHeadPill says "working" in words in both modes, without dots.
-      expect(pillOf(busyMarkup).replace(/<span data-chathead-working[^>]*>· Working<\/span>/, "")).toBe(pillOf(idleMarkup));
-      expect(/<span data-chathead-working="true" class="[^"]*lowercase text-ink-secondary">· Working<\/span>/.test(pillOf(busyMarkup))).toBe(true);
+      if (advanced) {
+        // Merkle (r6): beside the threads pill the bot pill keeps one width, so “working” stays only in the status line.
+        expect(pillOf(busyMarkup)).toBe(pillOf(idleMarkup));
+        expect(pillOf(busyMarkup)).not.toContain("data-chathead-working");
+      } else {
+        // v220's ChatHeadPill says "working" in words in Simple mode, without dots.
+        expect(pillOf(busyMarkup).replace(/<span data-chathead-working[^>]*>· Working<\/span>/, "")).toBe(pillOf(idleMarkup));
+        expect(/<span data-chathead-working="true" class="[^"]*lowercase text-ink-secondary">· Working<\/span>/.test(pillOf(busyMarkup))).toBe(true);
+      }
       expect(busyMarkup).toMatch(/<span role="status" class="sr-only" data-chathead-status="true">Working…<\/span>/);
       expect(idleMarkup).toMatch(/<span role="status" class="sr-only" data-chathead-status="true"><\/span>/);
       expect(busyMarkup).toContain(advanced ? 'title="Stop this turn"' : 'aria-label="Stop this turn"');

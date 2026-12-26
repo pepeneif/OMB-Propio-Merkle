@@ -193,23 +193,16 @@ export function ChatHeadPill({ bot, avatar, privacy, onToggle, switcher = false,
     return (
       <>
         <div ref={pill} data-chathead-pill data-tour="bot-pill" data-pointer-used={pointer ? "" : undefined} onPointerDown={onPointerDown}
-          className={cn("flex h-9 touch:h-10 min-w-0 max-w-full items-center rounded-full text-[14px]", ELEVATED_HEADER_FLOAT, ELEVATED_HEADER_HOVER, open && "bg-raised")}>
+          className={cn("inline-flex h-9 touch:h-10 max-w-full items-center rounded-full text-[14px]", ELEVATED_HEADER_FLOAT, ELEVATED_HEADER_HOVER, open && "bg-raised")}>
           {nameField || (
             <>
+              {/* Merkle (r6): fixed width from the bot name alone. The left blank matches the 6px gap plus the 32px
+                  pencil, so the name stays centered; activity and privacy marks live in aria-label instead. */}
               <button type="button" data-chathead-name onClick={onToggle} title={memoryAlert ?? t("chat.openBotPanel")}
                 aria-label={[profileLabel, privacyLabel, memoryAlert, elsewhereLabel].filter(Boolean).join(", ")}
                 aria-expanded={open} aria-controls={open ? BOT_PANEL_ID : undefined}
-                className="flex h-9 min-w-0 items-center gap-2 rounded-s-full ps-3 pe-1.5 text-[14px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus">
+                className={cn("flex h-9 min-w-0 items-center justify-center rounded-s-full text-[14px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus", onRename ? "ps-[38px] pe-1.5" : "px-4")}>
                 <span dir="auto" title={bot.name} className="min-w-[3ch] max-w-[200px] truncate text-[15px] font-semibold leading-5">{bot.name}</span>
-                {working && <span data-chathead-working className="min-w-0 max-w-max basis-0 truncate text-[14px] leading-5 lowercase text-ink-secondary">· {working}</span>}
-                {memoryAlert && <MemoryLimitMark label={memoryAlert} />}
-                {privacyLabel && (
-                  <span data-chathead-privacy={privacy?.kind} title={privacyLabel} className="flex shrink-0 text-ink-tertiary">
-                    <PrivacyIcon size={13} aria-hidden="true" />
-                    <span className="sr-only">{privacyLabel}</span>
-                  </span>
-                )}
-                {elsewhere > 0 && <span data-chathead-elsewhere aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />}
               </button>
               {onRename && (
                 <button type="button" data-chathead-rename onClick={() => setRenaming(true)} aria-label={t("rename.named", { name: bot.name })} title={t("rename.agent")}
