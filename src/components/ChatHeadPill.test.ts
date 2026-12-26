@@ -101,7 +101,7 @@ it("beside the threads pill is only the bot name (opens its panel) with the rena
   expect(classesOf(pillBox)).toEqual(expect.arrayContaining(["h-9", "bg-raised/60"]));
   const name = markup.match(/<button[^>]*data-chathead-name[^>]*>/)![0];
   expect(name).toContain('aria-label="Open Rooms&#x27;s profile"');
-  expect(classesOf(name)).toEqual(expect.arrayContaining(["justify-center", "ps-[38px]", "pe-1.5"]));
+  expect(classesOf(name)).toEqual(expect.arrayContaining(["justify-center", "ps-[27px]", "pe-1.5"]));
   expect(markup).toMatch(/data-chathead-name[^>]*>.*?<span[^>]*class="[^"]*text-\[15px\][^"]*font-semibold/);
   const renameAt = markup.indexOf("data-chathead-rename");
   expect(renameAt).toBeGreaterThan(markup.indexOf("data-chathead-pill"));

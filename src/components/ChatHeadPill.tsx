@@ -201,7 +201,7 @@ export function ChatHeadPill({ bot, avatar, privacy, onToggle, switcher = false,
               <button type="button" data-chathead-name onClick={onToggle} title={memoryAlert ?? t("chat.openBotPanel")}
                 aria-label={[profileLabel, privacyLabel, memoryAlert, elsewhereLabel].filter(Boolean).join(", ")}
                 aria-expanded={open} aria-controls={open ? BOT_PANEL_ID : undefined}
-                className={cn("flex h-9 min-w-0 items-center justify-center rounded-s-full text-[14px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus", onRename ? "ps-[38px] pe-1.5" : "px-4")}>
+                className={cn("flex h-9 min-w-0 items-center justify-center rounded-s-full text-[14px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus", onRename ? "ps-[27px] pe-1.5" : "px-4")}>
                 <span dir="auto" title={bot.name} className="min-w-[3ch] max-w-[200px] truncate text-[15px] font-semibold leading-5">{bot.name}</span>
               </button>
               {onRename && (
