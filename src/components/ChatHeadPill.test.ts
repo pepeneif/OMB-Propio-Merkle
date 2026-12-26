@@ -10,7 +10,7 @@ const bot = (threadId: string, title = "New thread"): Bot => ({
   modelSelection: { instanceId: "claude", model: "test" }, messages: [],
   tasks: [{ threadId: "main", title: "Shared chat", createdAt: 1 }, { threadId: "own", title, createdAt: 2 }],
 } as unknown as Bot);
-const pill = (of: Bot, privacy: ChatHeadPrivacy, memoryAlert?: string, settingsOpen = false, extra: { switcher?: boolean; onRename?: (name: string) => void } = {}) =>
+const pill = (of: Bot, privacy: ChatHeadPrivacy, memoryAlert?: string, settingsOpen = false, extra: { switcher?: boolean; onRename?: (name: string) => void; pickerBeside?: boolean } = {}) =>
   renderToStaticMarkup(createElement(StoreContext.Provider,
     { value: { state: { ...initialState, settingsOpen } as AppState, dispatch: vi.fn(), flushBotPatches: vi.fn(), refreshInstances: vi.fn(), refreshModels: vi.fn() } as never },
     createElement(ChatHeadPill, { bot: of, avatar: { state: "idle", motion: "none", motionKey: 0, animated: false } as never, privacy, onToggle: vi.fn(), memoryAlert, switcher: true, ...extra })));
@@ -90,6 +90,21 @@ it("is the same look as one button with no chevron in a forked conversation's pa
   expect(button).toContain("group");
   expect(markup).toContain("group-hover:opacity-80");
   expect(markup.match(/<span data-chathead-avatar[^>]*>/)![0]).not.toMatch(/\bring(?:-|\b)|\bbg-(?!transparent)|shadow-/);
+});
+
+it("beside the threads pill is only the bot name (opens its panel) with the rename pencil inside the same pill", () => {
+  const markup = pill(bot("own", "Quarter numbers"), null, undefined, false, { onRename: vi.fn(), pickerBeside: true });
+  expect(markup).not.toContain("data-chathead-avatar");
+  expect(markup).not.toContain('aria-haspopup="menu"');
+  expect(markup).not.toContain("lucide-chevron-down");
+  const pillBox = markup.match(/<div[^>]*data-chathead-pill[^>]*>/)![0];
+  expect(classesOf(pillBox)).toEqual(expect.arrayContaining(["h-9", "bg-raised/60"]));
+  const name = markup.match(/<button[^>]*data-chathead-name[^>]*>/)![0];
+  expect(name).toContain('aria-label="Open Rooms&#x27;s profile"');
+  const renameAt = markup.indexOf("data-chathead-rename");
+  expect(renameAt).toBeGreaterThan(markup.indexOf("data-chathead-pill"));
+  const pillEnd = markup.indexOf("</div>", renameAt);
+  expect(renameAt).toBeLessThan(pillEnd);
 });
 
 it("offers a rename pencil beside the pill only when it may rename", () => {

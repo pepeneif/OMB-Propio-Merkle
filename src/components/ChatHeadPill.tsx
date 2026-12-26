@@ -12,7 +12,7 @@ import { readAheadIntent } from "@/state/use-thread-prefetch";
 import { useComposerFocused } from "@/lib/composer-focus";
 import { BotSettingsDialog, preloadOverNetwork } from "./lazy-screens";
 import { BotAvatar } from "./Avatar";
-import { ELEVATED_FLOAT, ELEVATED_HOVER, ELEVATED_OPEN, ELEVATED_TINT } from "./elevated";
+import { ELEVATED_FLOAT, ELEVATED_HEADER_FLOAT, ELEVATED_HEADER_HOVER, ELEVATED_HOVER, ELEVATED_OPEN, ELEVATED_TINT } from "./elevated";
 import { sidebarBotActivityTasks } from "./SidebarBotActivity";
 import { BOT_PANEL_ID } from "./bot-panel/side-panel";
 import { sharedChatAudience } from "./TeamPrivateChatsLine";
@@ -97,9 +97,11 @@ function landOnOpenThread(pill: HTMLElement | null) {
  * Without `switcher` (a forked conversation's panel) there is nothing to switch to: the same pill, with no chevron, is
  * one button that opens the bot panel. With `onRename` (Advanced) a pencil beside the pill renames the bot in place.
  */
-export function ChatHeadPill({ bot, avatar, privacy, onToggle, switcher = false, memoryAlert = null, activityDot = true, onRename }: {
+export function ChatHeadPill({ bot, avatar, privacy, onToggle, switcher = false, pickerBeside = false, memoryAlert = null, activityDot = true, onRename }: {
   bot: Bot;
   switcher?: boolean;
+  /** Merkle (r3): beside the threads pill, the pill is only the bot name (click opens its panel) with the rename pencil inside. */
+  pickerBeside?: boolean;
   avatar: HeadAvatar;
   privacy: ChatHeadPrivacy;
   onToggle: () => void;
@@ -181,9 +183,47 @@ export function ChatHeadPill({ bot, avatar, privacy, onToggle, switcher = false,
   );
   const nameField = renaming && onRename && (
     <RenameTitle value={bot.name} startEditing onCommit={onRename} onEditingChange={(editing) => { if (!editing) setRenaming(false); }}
-      inputClassName="h-[39px] w-[200px] max-w-full rounded-e-full ps-1 pe-3 text-[14px] font-medium" />
+      inputClassName="h-9 w-[200px] max-w-full rounded-full px-3 text-[14px] font-medium" />
   );
   const toastView = <UndoToast toast={toast} onDone={() => setToast(null)} />;
+
+  // Merkle (r3): beside the conversations pill there is no avatar and no chevron menu: the bot's name opens the bot
+  // panel (what the face did) and the rename pencil sits inside the same pill, which shares the other pills' fill.
+  if (switcher && pickerBeside) {
+    return (
+      <>
+        <div ref={pill} data-chathead-pill data-tour="bot-pill" data-pointer-used={pointer ? "" : undefined} onPointerDown={onPointerDown}
+          className={cn("flex h-9 touch:h-10 min-w-0 max-w-full items-center rounded-full text-[14px]", ELEVATED_HEADER_FLOAT, ELEVATED_HEADER_HOVER, open && "bg-raised")}>
+          {nameField || (
+            <>
+              <button type="button" data-chathead-name onClick={onToggle} title={memoryAlert ?? t("chat.openBotPanel")}
+                aria-label={[profileLabel, privacyLabel, memoryAlert, elsewhereLabel].filter(Boolean).join(", ")}
+                aria-expanded={open} aria-controls={open ? BOT_PANEL_ID : undefined}
+                className="flex h-9 min-w-0 items-center gap-2 rounded-s-full ps-3 pe-1.5 text-[14px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus">
+                <span dir="auto" title={bot.name} className="min-w-[3ch] max-w-[200px] truncate text-[14px] font-medium leading-5">{bot.name}</span>
+                {working && <span data-chathead-working className="min-w-0 max-w-max basis-0 truncate text-[14px] leading-5 lowercase text-ink-secondary">· {working}</span>}
+                {memoryAlert && <MemoryLimitMark label={memoryAlert} />}
+                {privacyLabel && (
+                  <span data-chathead-privacy={privacy?.kind} title={privacyLabel} className="flex shrink-0 text-ink-tertiary">
+                    <PrivacyIcon size={13} aria-hidden="true" />
+                    <span className="sr-only">{privacyLabel}</span>
+                  </span>
+                )}
+                {elsewhere > 0 && <span data-chathead-elsewhere aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />}
+              </button>
+              {onRename && (
+                <button type="button" data-chathead-rename onClick={() => setRenaming(true)} aria-label={t("rename.named", { name: bot.name })} title={t("rename.agent")}
+                  className="flex h-9 w-8 shrink-0 items-center justify-center rounded-e-full text-ink-secondary opacity-70 transition-opacity hover:bg-raised hover:text-ink hover:opacity-100 motion-reduce:transition-none">
+                  <Pencil size={12} aria-hidden="true" />
+                </button>
+              )}
+            </>
+          )}
+        </div>
+        {toastView}
+      </>
+    );
+  }
 
   if (!switcher) {
     return (

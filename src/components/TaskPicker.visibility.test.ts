@@ -122,6 +122,33 @@ describe("task picker IME keyboard handling", () => {
   });
 });
 
+describe("header pill footer", () => {
+  it("keeps Pin thread, New conversation and About <bot> in a fixed footer below the scrollable list", () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    try {
+      flushSync(() => root.render(createElement(TaskPicker, { bot, variant: "header", onAbout: vi.fn() })));
+      flushSync(() => host.querySelector<HTMLButtonElement>("button")!.click());
+      const menu = host.querySelector("[data-task-menu]")!;
+      const footer = menu.querySelector("[data-task-menu-footer]")!;
+      expect(footer.textContent).toContain(t("chat.pinThread"));
+      expect(footer.textContent).toContain(t("botPanel.conversations.new"));
+      expect(footer.textContent).toContain(t("chat.aboutBot", { name: bot.name }));
+      expect(menu.querySelector('[title="Current chat"]')).not.toBeNull();
+      const pin = footer.querySelector<HTMLButtonElement>("[data-task-menu-pin]")!;
+      flushSync(() => pin.click());
+      expect(fixture.dispatch).toHaveBeenCalledWith({ type: "updateTask", botId: bot.id, threadId: "current", patch: { pinned: true } });
+      const about = footer.querySelector<HTMLButtonElement>("[data-task-menu-about]")!;
+      flushSync(() => about.click());
+      expect(host.querySelector("[data-task-menu]")).toBeNull();
+    } finally {
+      flushSync(() => root.unmount());
+      host.remove();
+    }
+  });
+});
+
 describe("optional bot thread picker", () => {
   it("keeps the usual picker when threads are shown", () => {
     expect(renderToStaticMarkup(createElement(TaskPicker, { bot }))).toContain('aria-label="All threads"');

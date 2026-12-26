@@ -184,11 +184,19 @@ describe("the Simple header", () => {
     }
     fixture.showThreads = false;
     const advanced = renderToStaticMarkup(createElement(ChatView, { bot: busyElsewhere }));
-    expect(advanced, "Advanced uses v220's pill with avatar").toContain("data-chathead-avatar");
+    expect(advanced, "Without the threads pill, Advanced keeps the menu pill with avatar").toContain("data-chathead-avatar");
     expect(advanced).not.toContain("data-chathead-elsewhere");
     expect(advanced).toContain("data-background-activity");
     expect(advanced).toContain("data-chathead-back");
     fixture.showThreads = true;
+    // Merkle (r3): beside the threads pill the bot pill is just the name (opens the panel) with the pencil inside.
+    const withThreads = renderToStaticMarkup(createElement(ChatView, { bot: busyElsewhere }));
+    const botPillStart = withThreads.indexOf('<div data-chathead-pill="true"');
+    const botPill = withThreads.slice(botPillStart, withThreads.indexOf("</div>", botPillStart));
+    expect(botPill).not.toContain("data-chathead-avatar");
+    expect(botPill).not.toContain("lucide-chevron-down");
+    expect(botPill).toContain('data-chathead-name="true"');
+    expect(botPill).toContain('data-chathead-rename="true"');
   });
 
   it("opens the bot panel from the pill's menu", () => {
@@ -217,14 +225,15 @@ describe("header name", () => {
     }
   });
 
-  it("keeps the rename pencil in Advanced mode, inside v220's name pill with avatar", () => {
+  it("keeps the rename pencil in Advanced mode, inside the bot's name pill and no avatar beside the threads pill", () => {
     fixture.advanced = true;
     const markup = renderToStaticMarkup(createElement(ChatView, { bot }));
     const start = markup.indexOf('<div data-chathead-pill="true"');
     expect(start).toBeGreaterThan(-1);
     const pill = markup.slice(start, markup.indexOf("data-chathead-controls"));
     expect(pill).toContain("Rename Pepper");
-    expect(pill).toContain("data-chathead-avatar");
+    expect(pill).toContain('data-chathead-name="true"');
+    expect(pill).not.toContain("data-chathead-avatar");
   });
 
   it("keeps the role out of the header for every bot except the Chief of Staff (personalizacion Manager 0021 / D2)", () => {
@@ -322,12 +331,12 @@ describe("header name", () => {
     }
   });
 
-  it("puts the bot, its threads, the transcript tools and a new-thread button on the left, and the controls on the right in Advanced", () => {
+  it("puts the bot and its threads on the left, and the controls on the right in Advanced, with no new-thread icon beside them", () => {
     const markup = renderToStaticMarkup(createElement(ChatView, { bot }));
     const row = markup.match(/data-chathead-row="true" class="([^"]*)"/)?.[1] ?? "";
     expect(row.split(" ")).toEqual(expect.arrayContaining(["grid", "grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)]", "gap-x-6"]));
     expect(markup).toMatch(/data-chathead-identity="true" class="[^"]*min-w-0[^"]*col-start-1 justify-self-start/);
-    expect(markup).toContain("data-new-thread");
+    expect(markup).not.toContain("data-new-thread");
     expect(markup).toMatch(/data-chathead-controls="true" class="[^"]*shrink-0[^"]*col-start-3 justify-self-end/);
   });
 });
