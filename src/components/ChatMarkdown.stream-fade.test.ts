@@ -59,7 +59,8 @@ describe("a streaming reply's blocks fade in once", () => {
   it("keeps a list and a table when they finish", () => {
     expect(added("Lead:\n\n- one\n")).toEqual(["p:Lead:", "ul:one", "li:one"]);
     expect(added("Lead:\n\n- one\n- two\n")).toEqual(["li:two"]);
-    expect(added("Lead:\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")).toEqual(["div:ab12", "tr:ab", "tr:12"]);
+    // Nuestro RichTable muestra siempre la barra de conteo (SMALL_TABLE_ROWS = 0), asi que el div empieza por "1 of 1 rows".
+    expect(added("Lead:\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")).toEqual(["div:1 of 1 rows ", "tr:ab", "tr:12"]);
     expect(added("Lead:\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n")).toEqual(["tr:34"]);
     expect(added("Lead:\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n\nAfter")).toEqual(["p:After"]);
   });

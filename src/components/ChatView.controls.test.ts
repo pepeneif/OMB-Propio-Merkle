@@ -172,8 +172,8 @@ describe("the Simple header", () => {
       window.ogb = { remoteClient: { active: true } } as NonNullable<Window["ogb"]>;
       try {
         const remote = renderToStaticMarkup(createElement(ChatView, { bot: busyElsewhere }));
-        // Remote clients use our Advanced header: no avatar in the name pill.
-        expect(remote).not.toContain("data-chathead-avatar");
+        // v220's pill keeps the avatar in every header, remote clients included.
+        expect(remote).toContain("data-chathead-avatar");
         expect(remote).not.toContain("data-chathead-elsewhere");
         expect(remote).toContain("data-background-activity");
       } finally {
@@ -184,7 +184,7 @@ describe("the Simple header", () => {
     }
     fixture.showThreads = false;
     const advanced = renderToStaticMarkup(createElement(ChatView, { bot: busyElsewhere }));
-    expect(advanced, "Advanced keeps our name pill without avatar").not.toContain("data-chathead-avatar");
+    expect(advanced, "Advanced uses v220's pill with avatar").toContain("data-chathead-avatar");
     expect(advanced).not.toContain("data-chathead-elsewhere");
     expect(advanced).toContain("data-background-activity");
     expect(advanced).toContain("data-chathead-back");
@@ -217,14 +217,14 @@ describe("header name", () => {
     }
   });
 
-  it("keeps the rename pencil in Advanced mode, inside our name pill without avatar", () => {
+  it("keeps the rename pencil in Advanced mode, inside v220's name pill with avatar", () => {
     fixture.advanced = true;
     const markup = renderToStaticMarkup(createElement(ChatView, { bot }));
     const start = markup.indexOf('<div data-chathead-pill="true"');
     expect(start).toBeGreaterThan(-1);
     const pill = markup.slice(start, markup.indexOf("data-chathead-controls"));
     expect(pill).toContain("Rename Pepper");
-    expect(pill).not.toContain("data-chathead-avatar");
+    expect(pill).toContain("data-chathead-avatar");
   });
 
   it("keeps the role out of the header for every bot except the Chief of Staff (personalizacion Manager 0021 / D2)", () => {
@@ -252,12 +252,9 @@ describe("header name", () => {
         return markup.slice(start, markup.indexOf("data-chathead-status", start));
       };
       expect(pillOf(busyMarkup)).not.toContain("animate-status-pulse");
-      if (advanced) {
-        expect(pillOf(busyMarkup)).toBe(pillOf(idleMarkup));
-      } else {
-        expect(pillOf(busyMarkup).replace(/<span data-chathead-working[^>]*>· Working<\/span>/, "")).toBe(pillOf(idleMarkup));
-        expect(/<span data-chathead-working="true" class="[^"]*lowercase text-ink-secondary">· Working<\/span>/.test(pillOf(busyMarkup))).toBe(true);
-      }
+      // v220's ChatHeadPill says "working" in words in both modes, without dots.
+      expect(pillOf(busyMarkup).replace(/<span data-chathead-working[^>]*>· Working<\/span>/, "")).toBe(pillOf(idleMarkup));
+      expect(/<span data-chathead-working="true" class="[^"]*lowercase text-ink-secondary">· Working<\/span>/.test(pillOf(busyMarkup))).toBe(true);
       expect(busyMarkup).toMatch(/<span role="status" class="sr-only" data-chathead-status="true">Working…<\/span>/);
       expect(idleMarkup).toMatch(/<span role="status" class="sr-only" data-chathead-status="true"><\/span>/);
       expect(busyMarkup).toContain(advanced ? 'title="Stop this turn"' : 'aria-label="Stop this turn"');
@@ -325,12 +322,12 @@ describe("header name", () => {
     }
   });
 
-  it("puts the bot, its threads and the transcript tools on the left, and the controls on the right in Advanced", () => {
+  it("puts the bot, its threads, the transcript tools and a new-thread button on the left, and the controls on the right in Advanced", () => {
     const markup = renderToStaticMarkup(createElement(ChatView, { bot }));
     const row = markup.match(/data-chathead-row="true" class="([^"]*)"/)?.[1] ?? "";
     expect(row.split(" ")).toEqual(expect.arrayContaining(["grid", "grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)]", "gap-x-6"]));
     expect(markup).toMatch(/data-chathead-identity="true" class="[^"]*min-w-0[^"]*col-start-1 justify-self-start/);
-    expect(markup).not.toContain("data-new-thread");
+    expect(markup).toContain("data-new-thread");
     expect(markup).toMatch(/data-chathead-controls="true" class="[^"]*shrink-0[^"]*col-start-3 justify-self-end/);
   });
 });
@@ -639,6 +636,22 @@ describe("thread control placement", () => {
       expect(markup.match(/no longer offers/g)).toHaveLength(1);
       expect(markup).not.toContain(`notice: ${explanation}`);
       if (!showToolCalls) expect(markup).not.toContain('data-testid="tool-activity"');
+    } finally {
+      fixture.showToolCalls = false;
+    }
+  });
+
+  it.each([false, true])("draws an answered skill card only with tool calls, and always one the bot applied on its own (tool calls: %s)", (showToolCalls) => {
+    fixture.showToolCalls = showToolCalls;
+    const card = (id: string, name: string, more: object = {}): Bot["messages"][number] => ({
+      id, role: "bot", kind: "options", at: 1,
+      card: { title: "Update a skill?", subtitle: name, options: ["Allow", "Deny"], requestId: id, tool: "stage_skill", answered: "allow",
+        skillRequest: { version: 1, requestId: id, botId: "bot", threadId: "selected", stagedId: id, action: "update", name, gist: "", warnings: [], createdAt: 1 }, ...more },
+    });
+    try {
+      const markup = renderToStaticMarkup(createElement(ChatView, { bot: { ...bot, busy: false, messages: [card("a", "weekly-report"), card("b", "invoice-check", { autoApplied: true })] } }));
+      expect(markup.includes("weekly-report")).toBe(showToolCalls);
+      expect(markup).toContain("invoice-check");
     } finally {
       fixture.showToolCalls = false;
     }

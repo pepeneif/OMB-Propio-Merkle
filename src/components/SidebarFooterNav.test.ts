@@ -169,7 +169,7 @@ describe("sidebar footer places", () => {
     fixture.advanced = true;
     const { nodes: tree, html } = render("comfortable");
     expect(html).toContain(">Team map</span>");
-    expect(html).not.toContain("aria-haspopup");
+    expect(html.match(/aria-haspopup="[^"]+"/g)).toEqual(['aria-haspopup="dialog"']);
     const row = tree.find((node) => node.props.id === "team-map")!;
     (row.props.onClick as () => void)();
     expect(fixture.dispatch).toHaveBeenCalledWith({ type: "showTeamMap" });
@@ -321,7 +321,12 @@ describe("toolbar tools layout", () => {
 
   it("toolbar applies to Advanced mode's six places; Simple mode keeps them in the bottom bar instead", () => {
     fixture.advanced = true;
-    expect(render("comfortable", { toolsLayout: "toolbar" }).html.match(/data-sidebar-nav="/g)).toHaveLength(6);
+    const toolbar = () => render("comfortable", { toolsLayout: "toolbar" }).html;
+    expect(toolbar().match(/data-sidebar-nav="/g)).toHaveLength(6);
+    expect(toolbar()).toMatch(/data-sidebar-nav="skills"[^>]*aria-haspopup="dialog"[^>]*aria-expanded="false"/);
+    fixture.state = { ...fixture.state, skillsFinder: {} };
+    expect(toolbar()).toMatch(/data-sidebar-nav="skills"[^>]*aria-expanded="true"/);
+    expect(toolbar()).not.toMatch(/data-sidebar-nav="skills"[^>]*aria-current/);
     fixture.advanced = false;
     expect(render("comfortable", { toolsLayout: "toolbar" }).html).toBe("");
   });

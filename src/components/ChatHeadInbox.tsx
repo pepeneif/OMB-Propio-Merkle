@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { closeInbox, openInbox, useInboxPanel, useInboxSupport, useInboxView } from "@/state/inbox";
 import { useTeamPeople } from "@/state/team-people";
-import { inboxFixes, waitingCount } from "./inbox/inbox-view";
+import { forYouCount, inboxFixes } from "./inbox/inbox-view";
 
 export function ChatHeadInboxButton() {
   const support = useInboxSupport();
@@ -13,7 +13,7 @@ export function ChatHeadInboxButton() {
   const team = useTeamPeople();
   const { open } = useInboxPanel();
   if (support === "no") return null;
-  const count = waitingCount(view) + inboxFixes(team?.needsYou, view).length;
+  const count = forYouCount(view) + inboxFixes(team?.needsYou, view).length;
   const shown = count > 9 ? "9+" : String(count);
   const label = count > 0 ? t("inbox.row.count", { count }) : t("inbox.panel.title");
   const toggle = () => {

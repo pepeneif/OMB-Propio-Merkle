@@ -6,7 +6,7 @@ import { Copy, Download, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ELEVATED_HEADER_FLOAT, ELEVATED_HEADER_HOVER } from "./elevated";
 import { t } from "@/lib/i18n";
-import { contextChip, contextDetail, contextShare, formatTokens, lastTurnDetail, uncachedInput, usageChip, usageDetail } from "@/lib/usage";
+import { contextDetail, contextShare, formatTokens, lastTurnDetail, uncachedInput, usageChip, usageDetail } from "@/lib/usage";
 import { copyTranscriptToClipboard, downloadMarkdownTranscript, formatTranscriptMarkdown, slugifyTranscriptFilename } from "@/lib/export-transcript";
 import { useStore, type Bot, type Message } from "@/state/store";
 
@@ -67,8 +67,8 @@ export function HeaderUsageChip({ bot }: { bot: Bot }) {
   const { dispatch } = useStore();
   const usage = bot.tasks?.find((task) => task.threadId === bot.threadId)?.usage;
   if (!usage) return null;
-  const ctx = contextChip(usage);
   const share = contextShare(usage);
+  const ctx = share ? t("chat.usage.contextShort", { value: share.percent === undefined ? formatTokens(share.tokens) : `${share.percent}%` }) : "";
   const uncached = formatTokens(uncachedInput(usage));
   if (!usageChip(usage) && !ctx) return null;
   const detail = [

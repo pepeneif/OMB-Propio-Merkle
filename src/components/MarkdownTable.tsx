@@ -40,6 +40,8 @@ export function MarkdownTable({ children, direction }: { children?: ReactNode; d
     const rows = elements(body?.props.children).map((row) => elements(row.props.children).map(cell));
     return { columns, rows };
   }, [children]);
+  const header = data.columns[0]?.text.replace(/\s+/g, " ").trim() ?? "";
+  const name = Array.from(header).slice(0, 80).join("") || undefined;
   /** A table of three or four columns is read as a comparison: equal widths keep the figures in line. */
-  return <RichTable {...data} direction={direction} equal={data.columns.length > 1 && data.columns.length <= 4} />;
+  return <RichTable {...data} name={name} direction={direction} equal={data.columns.length > 1 && data.columns.length <= 4} />;
 }

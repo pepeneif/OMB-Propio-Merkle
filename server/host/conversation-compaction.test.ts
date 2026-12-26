@@ -191,14 +191,15 @@ describe("compactConversation", () => {
     });
 
     it("is written for Compact now only once it goes on to fold, not when the engine compacted or the conversation moved on", async () => {
-      for (const engineCompact of [true, "stale"] as const) {
-        const engine = setup({ tokens: 50_000, engineCompact, ...applied });
-        await engine.run(true);
-        expect(engine.patches).toEqual([]);
-      }
+      const engineDone = setup({ tokens: 50_000, engineCompact: true, ...applied });
+      await engineDone.run(true);
+      expect(engineDone.patches).toEqual([{ usage: {} }]);
+      const engineStale = setup({ tokens: 50_000, engineCompact: "stale", ...applied });
+      await engineStale.run(true);
+      expect(engineStale.patches).toEqual([]);
       const folded = setup({ tokens: 50_000, ...applied });
       await folded.run(true);
-      expect(folded.patches).toEqual([{ contextFloor: 50_000 }]);
+      expect(folded.patches).toEqual([{ contextFloor: 50_000 }, { usage: {} }]);
     });
   });
 

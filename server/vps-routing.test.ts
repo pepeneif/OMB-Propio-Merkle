@@ -15,7 +15,7 @@ import {
   IMAGE_LAYER_VERSION,
   MANAGED_LABEL,
 } from "./container-computer.ts";
-import { VPS_CONTAINER_LABEL, VPS_ENVIRONMENT_LABEL, VPS_IMAGE, VPS_MANAGED_LABEL, VPS_VIEWER_LABEL, vpsContainerName } from "./vps-computer.ts";
+import { VPS_CONTAINER_LABEL, VPS_ENVIRONMENT_LABEL, VPS_IMAGE, VPS_MANAGED_LABEL, VPS_VIEWER_LABEL, vpsContainerName, vpsEnvironmentId } from "./vps-computer.ts";
 import { CONTROL_REFUSAL_PLAIN, controlRefusal, createControlClient } from "./control-client.ts";
 import { loadEnvironmentId } from "./environment.ts";
 import { removeTempDir, waitForExit } from "./testing/cleanup.ts";
@@ -136,14 +136,12 @@ case "$*" in
       exit 1
     fi
     cat "$FAKE_DOCKER_DIR/image.json" ;;
-  *" exec "*"--version"*) echo "cua-driver ${CUA_DRIVER_VERSION}" ;;
+  *" exec "*" /bin/sh -c "*) echo '{"schema_version":"1","overall":"ok","checks":[]}' ;;
   *" exec "*"--screenshot-out-file"*)
     : > "$FAKE_DOCKER_DIR/capture-started"
     while [ -f "$FAKE_DOCKER_DIR/hold-capture" ]; do sleep 0.05; done
     if [ -f "$FAKE_DOCKER_DIR/fail-capture" ]; then echo "fixture capture failed" >&2; exit 1; fi
     echo "{}" ;;
-  *" exec "*"health_report"*) echo '{"schema_version":"1","overall":"ok","checks":[]}' ;;
-  *" exec "*"get_desktop_state"*) echo "{}" ;;
   *" exec "*"base64"*) cat "$FAKE_DOCKER_DIR/screenshot.b64" ;;
   *" exec "*"status"*) echo "running" ;;
   *" exec "*"rm -f"*) : ;;
@@ -196,6 +194,8 @@ posixOnly("VPS turn routing e2e (fake ACP fleet + fake docker over SSH)", () => 
     chmodSync(FAKE_CLI, 0o755);
     home = mkdtempSync(join(tmpdir(), "omb-vps-routing-"));
     mkdirSync(join(home, ".openmausbot"), { recursive: true });
+    // Nuestro vpsContainerName() incluye el id de la instalacion: el servidor hijo debe ver el mismo que este worker.
+    writeFileSync(join(home, ".openmausbot", "environment-id"), `${vpsEnvironmentId()}\n`);
     const fakeBin = join(home, "fakebin");
     mkdirSync(fakeBin, { recursive: true });
     gateFile = join(home, "turn.gate");
@@ -214,7 +214,7 @@ if (!args.includes('-L')) process.exit(0);
 (await import('node:fs')).writeFileSync(process.env.FAKE_DOCKER_DIR + '/viewer.pid', String(process.pid));
 const forward = args[args.indexOf('-L') + 1];
 const port = Number(forward.split(':')[1]);
-createServer(socket => socket.end()).listen(port, '127.0.0.1');
+createServer(socket => { socket.on('error', () => {}); socket.end('HTTP/1.1 200 OK\\r\\nContent-Length: 0\\r\\nConnection: close\\r\\n\\r\\n'); }).listen(port, '127.0.0.1');
 `, { mode: 0o755 });
     writeFileSync(join(fakeBin, "image.json"), imageInspectJson());
     writeFileSync(join(fakeBin, "container.json.tpl"), containerInspectTemplate());
@@ -383,7 +383,8 @@ global.setTimeout = (fn, ms, ...args) => schedule(fn, ms === ${TEST_IDLE_MINUTES
       expect((await api("POST", `${path}/computer/provision`, {})).status).toBe(200);
       since = readFileSync(dockerLog, "utf8").length;
       writeFileSync(downB, "");
-      expect((await api("POST", `${path}/computer/provision`, {})).status).toBe(409);
+      // La concesion persistida (030) responde lista sin sondear dentro de su ventana de 60 s.
+      expect((await api("POST", `${path}/computer/provision`, {})).status).toBe(200);
       expect((await api("POST", `${path}/computer/sleep`, {})).status).toBe(409);
       expect((await api("POST", `${path}/computer/remove`, {})).status).toBe(409);
       rmSync(downB, { force: true });
@@ -624,7 +625,12 @@ global.setTimeout = (fn, ms, ...args) => schedule(fn, ms === ${TEST_IDLE_MINUTES
         const next = JSON.parse(readFileSync(`${acpDump}.mcp.json`, "utf8"));
         expect(next.find((tool: { name: string }) => tool.name === "computer")?.args).toContain("production-vps");
         const commands = readFileSync(dockerLog, "utf8").slice(before);
-        expect(commands).toContain(state === "missing" ? " run " : " start ");
+        if (state === "stopped-during-turn") {
+          // La concesion persistida (030) da el escritorio por listo sin sondear: el arranque se prueba en la primera captura.
+          expect(commands).not.toContain(" start ");
+        } else {
+          expect(commands).toContain(state === "missing" ? " run " : " start ");
+        }
         expect(commands).not.toMatch(/ssh:\/\/production-vps (?:pull|build) /);
         if (state !== "missing") expect(commands).not.toContain(" run ");
         const saved = await botById(bot.id);

@@ -132,10 +132,10 @@ describe("room message actions", () => {
     for (const developerRow of ["Show raw markdown", "Copy message ID"]) expect(items, "Simple hides a developer's row").not.toContain(developerRow);
   });
 
-  it("copies a person's message and folds a long one", () => {
+  it("copies a person's long message and does not fold it (personalizacion Manager 0022)", () => {
     const html = markup([text("u", "user", "word ".repeat(200))]);
     expect(html).toContain("Copy message");
-    expect(html).toContain("Show full message");
+    expect(html).not.toContain("Show full message");
     expect(html).not.toContain("Show raw markdown");
   });
 
