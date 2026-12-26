@@ -143,7 +143,7 @@ export function SidebarFooterNav({
     active={activeView === "routines" && routinesFocus?.scope !== "triggers"}
     attention={automationsNeedYou}
     icon={(active) => <CalendarDays size={iconSize} className={tone(active)} />}
-    onClick={() => dispatch({ type: "showRoutines", view: "list", scope: "schedules" })}
+    onClick={() => dispatch({ type: "showRoutines", view: "calendar", scope: "schedules" })}
   />;
   const skillBurgersRow = skillBurger && <NavRow
     id="skill-burgers"

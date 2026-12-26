@@ -81,11 +81,11 @@ describe("sidebar footer places", () => {
     expect(html).not.toContain('data-sidebar-nav="team-map"');
   });
 
-  it("opens the Automations page (schedules scope) through the store, and marks it current while open", () => {
+  it("opens the Automations calendar (schedules scope) through the store, and marks it current while open", () => {
     fixture.advanced = true;
     const { nodes: tree } = render("comfortable");
     (tree.find((node) => node.props.id === "automations" && typeof node.props.onClick === "function")!.props.onClick as () => void)();
-    expect(fixture.dispatch).toHaveBeenLastCalledWith({ type: "showRoutines", view: "list", scope: "schedules" });
+    expect(fixture.dispatch).toHaveBeenLastCalledWith({ type: "showRoutines", view: "calendar", scope: "schedules" });
     fixture.state.activeView = "routines";
     fixture.state.routinesFocus = { scope: "schedules", nonce: 0 };
     expect(render("comfortable").html).toMatch(/data-sidebar-nav="automations"[^>]*aria-current="page"/);
