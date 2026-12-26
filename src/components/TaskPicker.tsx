@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { Activity, Check, ChevronDown, FolderInput, Info, Pencil, Pin, PinOff, Plus, Search, Trash2 } from "lucide-react";
+import { Activity, Check, ChevronDown, FolderInput, Pencil, Pin, PinOff, Plus, Search, Trash2 } from "lucide-react";
 import type { Bot, BotProject, Group, Task } from "@/state/store";
 import { useStoreRef } from "@/state/store-ref";
 import { sameFields, useStoreDispatch, useStoreSelector } from "@/state/store-select";
@@ -94,15 +94,12 @@ function ConversationTaskPicker({
   onAttentionJump,
   workingElsewhere = 0,
   variant = "default",
-  onAbout,
 }: {
   threadId: string;
   tasks: PickerTask[];
   busy: boolean;
   workingElsewhere?: number;
   bot?: Bot;
-  /** Merkle (r3): opens the bot panel from the fixed footer of the header pill's menu. */
-  onAbout?: () => void;
   onNew: () => void;
   onSwitch: (threadId: string) => void;
   onRename: (threadId: string, title: string) => void;
@@ -125,7 +122,6 @@ function ConversationTaskPicker({
   const now = useRelativeNow();
 
   const current = tasks.find((t) => t.threadId === threadId);
-  const pinCurrent = bot && onPin && current && bot.yourAccess !== "view" && !bot.switchingTo ? current : undefined;
 
   const clearDismiss = () => {
     if (dismissTimer.current) {
@@ -412,13 +408,6 @@ function ConversationTaskPicker({
             })}
           </div>
           <div data-task-menu-footer className="mt-1 border-t border-hairline/40 pt-1">
-            {pinCurrent && (
-              <button type="button" data-task-menu-pin onClick={() => onPin!(pinCurrent.threadId, pinCurrent.pinned !== true)}
-                className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-ink hover:bg-raised/60">
-                {pinCurrent.pinned === true ? <PinOff size={13} className="text-ink-secondary" /> : <Pin size={13} className="text-ink-secondary" />}
-                <span>{t(pinCurrent.pinned === true ? "chat.unpinThread" : "chat.pinThread")}</span>
-              </button>
-            )}
             {bot ? <NewThreadButton bot={bot} label={t("botPanel.conversations.new")} onCreated={closeMenu} className="w-full rounded-none px-3 py-1.5 text-[13px]" /> : <button
               type="button"
               onClick={() => {
@@ -430,13 +419,6 @@ function ConversationTaskPicker({
             >
               <Plus size={13} className="text-ink-secondary" /> {t("task.newShort")}
             </button>}
-            {bot && onAbout && (
-              <button type="button" data-task-menu-about onClick={() => { closeMenu(); onAbout(); }}
-                className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[13px] text-ink hover:bg-raised/60">
-                <Info size={13} className="text-ink-secondary" />
-                <span>{t("chat.aboutBot", { name: bot.name })}</span>
-              </button>
-            )}
           </div>
         </div>
       )}
@@ -468,7 +450,7 @@ export function BotActivityPicker({ bot }: { bot: Bot }) {
   );
 }
 
-export function TaskPicker({ bot, variant = "default", onAbout }: { bot: Bot; variant?: "default" | "header"; onAbout?: () => void }) {
+export function TaskPicker({ bot, variant = "default" }: { bot: Bot; variant?: "default" | "header" }) {
   const { bots, pendingQueued, groups } = useStoreSelector(
     (state) => ({ bots: state.bots, pendingQueued: state.pendingQueued, groups: state.groups }),
     sameFields,
@@ -480,7 +462,6 @@ export function TaskPicker({ bot, variant = "default", onAbout }: { bot: Bot; va
   return (
     <ConversationTaskPicker
       variant={variant}
-      onAbout={onAbout}
       threadId={bot.threadId}
       tasks={orderedThreadList((bot.tasks ?? []).filter((task) => !task.routineRunId))}
       busy={false}

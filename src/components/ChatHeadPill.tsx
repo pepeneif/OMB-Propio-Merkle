@@ -183,7 +183,7 @@ export function ChatHeadPill({ bot, avatar, privacy, onToggle, switcher = false,
   );
   const nameField = renaming && onRename && (
     <RenameTitle value={bot.name} startEditing onCommit={onRename} onEditingChange={(editing) => { if (!editing) setRenaming(false); }}
-      inputClassName="h-9 w-[200px] max-w-full rounded-full px-3 text-[14px] font-medium" />
+      inputClassName="h-9 w-[200px] max-w-full rounded-full px-3 text-[15px] font-semibold" />
   );
   const toastView = <UndoToast toast={toast} onDone={() => setToast(null)} />;
 
@@ -200,7 +200,7 @@ export function ChatHeadPill({ bot, avatar, privacy, onToggle, switcher = false,
                 aria-label={[profileLabel, privacyLabel, memoryAlert, elsewhereLabel].filter(Boolean).join(", ")}
                 aria-expanded={open} aria-controls={open ? BOT_PANEL_ID : undefined}
                 className="flex h-9 min-w-0 items-center gap-2 rounded-s-full ps-3 pe-1.5 text-[14px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus">
-                <span dir="auto" title={bot.name} className="min-w-[3ch] max-w-[200px] truncate text-[14px] font-medium leading-5">{bot.name}</span>
+                <span dir="auto" title={bot.name} className="min-w-[3ch] max-w-[200px] truncate text-[15px] font-semibold leading-5">{bot.name}</span>
                 {working && <span data-chathead-working className="min-w-0 max-w-max basis-0 truncate text-[14px] leading-5 lowercase text-ink-secondary">· {working}</span>}
                 {memoryAlert && <MemoryLimitMark label={memoryAlert} />}
                 {privacyLabel && (

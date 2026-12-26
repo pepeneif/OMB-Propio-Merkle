@@ -826,7 +826,7 @@ export const ChatView = memo(function ChatView({ bot: profile, inForkPanel = fal
           />
           {advanced && memoryAlert && <MemoryLimitMark label={memoryAlert} onOpen={() => dispatch({ type: "toggleSettings", open: true, section: "memory" })} />}
           {/* Merkle (A16): with the thread tabs off, the picker sits next to the name as in the r11. */}
-          {advanced && !phone && !simpleHead && !headTabs && <TaskPicker bot={bot} variant="header" onAbout={toggleBotPanel} />}
+          {advanced && !phone && !simpleHead && !headTabs && <TaskPicker bot={bot} variant="header" />}
           {advanced && !phone && !simpleHead && <ChatHeadExport bot={bot} messages={messages} />}
           {!phone && !simpleHead && <ChatHeadRole bot={bot} />}<span role="status" className="sr-only" data-chathead-status>{[bot.busy ? t("sidebar.preview.working") : "", memoryAlert].filter(Boolean).join(" ")}</span>{!simpleHead && privateChat && <TeamPrivateHeader />}{!simpleHead && ownHelper && <TeamOwnHelperHeader />}{!simpleHead && sharedChat && team && <TeamSharedHeader team={team} onlyPeopleAdded={bot.onlyPeopleAdded} department={sharedDepartmentName(bot)} plusPeople={bot.departmentPlusPeople} sharedWith={currentTask?.sharedWith?.name} />}
           {!simpleHead && !bot.busy && bot.waitingForTeammates && <span className="truncate text-[12px] text-ink-secondary" role="status">{t("chat.teammatesWorking")}</span>}
