@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.221 + el port propio** en alfa (imagen `v0.1.221-cos-r1`) y **v0.1.171 + parches 022–033**
+> **v0.1.223 + el port propio** en alfa (imagen `v0.1.223-cos-r1`) y **v0.1.171 + parches 022–033**
 > en beta (imagen `v0.1.171-cos-r12`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,14 +9,16 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v221-cos`**, commit `d2a01d4ec0`, lo que corre **alfa** (`v0.1.221-cos-r1`).
+- **Estado vigente:** rama **`merkle/v223-cos`**, código `2b66c4514a`, lo que corre **alfa** (`v0.1.223-cos-r1`).
 - **Beta:** rama `merkle/v171-p0008` → `0399246e41`, imagen `openmausbot:v0.1.171-cos-r12`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v221-cos`** (`d2a01d4ec0`) = **estado vigente en alfa**: v0.1.221 + el port propio (159 archivos, +3,575/−597 sobre el tag; 5 conflictos), con r1.
+- **`merkle/v223-cos`** (`2b66c4514a`) = **estado vigente en alfa**: v0.1.223 + el port propio (159 archivos, +3,623/−596 sobre el tag; 4 conflictos), con r1.
+- **`merkle/v222-cos`** (`1046961b6d`) = anterior de alfa: v0.1.222 + el port propio (159 archivos, +3,624/−597 sobre el tag; 4 conflictos), con r1.
+- **`merkle/v221-cos`** (`5281adf709`) = anterior de alfa: v0.1.221 + el port propio (159 archivos, +3,575/−597 sobre el tag; 5 conflictos), con r1.
 - **`merkle/v220-cos`** (`3227dda3bc`) = anterior de alfa: v0.1.220 + el port propio (147 archivos, +3,162/−575 en la r1; 5 conflictos), con r1 a r7.
 - **`merkle/v210-cos`** (`1cba2f1924`) = anterior de alfa: v0.1.210 + el port propio (139 archivos, +3,076/−540; 46 conflictos: 19 idiomas y 27 código/pruebas), con r1, r2, r3 y r4.
 - **`merkle/v201-cos`** (`0617269cd`) = anterior de alfa: v0.1.201 + el port propio (25 conflictos: 19 idiomas y 6 de código).
@@ -34,7 +36,50 @@ modificaciones y la bitácora.
 - `merkle/v169-port`, `merkle/v169-mcpgate`, `merkle/v167-port`, `merkle/v165-port`, `merkle/v153-port`,
   `merkle/port-v143`, `base-v0.1.140` = etapas anteriores, conservadas como historia.
 
-## La línea v0.1.221 (alfa, 2026-12-26)
+## La línea v0.1.223 (alfa, 2026-12-28)
+
+Árbol `/home/pepeneif/m223`, rama `merkle/v223-cos` (código **`2b66c4514a`**), desde **`v0.1.223`**
+(`ccbaeaf545`, 2026-12-27 18:08 UTC; release publicada a las 19:07 UTC). Sobre la 222 son **62 commits
+(14 merges), 336 archivos, +14,081/−1,179**. La release suma un arranque nuevo (elegir IA y objetivo;
+dos bots empiezan juntos; tareas sugeridas en chats vacíos), compartir respuestas como imagen y
+«continuar en mi teléfono», vigilancia de páginas por horario, comparar precios con totales, repaso
+semanal en el Inbox, mejoras de la app de escritorio, mensajes privados entre compañeros de equipo,
+edición por rangos y búsqueda de archivos en modelos de API, bienvenida propia con `welcome.json`,
+voz aprobada en una Mac emparejada y arreglos. El port propio sobre el tag son **159 archivos,
++3,623/−596** con **4 conflictos** resueltos (ratchet, `ChatHeadPill.tsx`, `ChatView.tsx`,
+`src/locales/en.json`). `typecheck` RC=0, `i18n:check` 21 idiomas / 16,030 cadenas, ratchet y oxlint
+en verde, **735 pruebas dirigidas** en verde.
+
+| Commit | Imagen | Qué trae |
+|---|---|---|
+| `2b66c4514a` | `v0.1.223-cos-r1` (`4ecd141016ee`, 2.26 GB) | Merge de v0.1.223 sobre `merkle/v222-cos`: todo el linaje propio de la v222-r1 + el trabajo de la v223 |
+
+Alfa quedó healthy con la r1 desde el 2026-12-28 12:10:46 UTC, 0 reinicios, doctor 12,
+`problems: []`. Formato de datos: escribe 2 y lee 3, igual que la 222; volver a la 222 es solo
+cambio de imagen. Rollback: `~/revertir-r223-r1.sh` → `v0.1.222-cos-r1` (`b7993b8fd416`). El
+`.patch` está en `versiones-omb/parches/v223/` (`v223-r1-port-completo.patch`).
+
+## La línea v0.1.222 (anterior, 2026-12-27)
+
+Árbol `/home/pepeneif/m222`, rama `merkle/v222-cos` (código **`1046961b6d`**), desde **`v0.1.222`**
+(`758dbc1167`, 2026-12-27 14:36 UTC). Sobre la 221 son **131 commits (36 merges), 350 archivos,
++18,949/−1,622**. La release suma chat en terminal, barra lateral configurable, notificaciones del
+teléfono Android, voz en Ogg Opus y arreglos de Windows, estabilidad, permisos, Telegram y
+automatizaciones. El port propio sobre el tag son **159 archivos, +3,624/−597** con **4 conflictos**
+resueltos (ratchet, `GroupView.tsx`, `Sidebar.header.test.ts`, `Sidebar.tsx`). `typecheck` RC=0,
+`i18n:check` 21 idiomas / 15,795 cadenas, ratchet y oxlint en verde, **283 pruebas dirigidas** en
+verde.
+
+| Commit | Imagen | Qué trae |
+|---|---|---|
+| `1046961b6d` | `v0.1.222-cos-r1` (`b7993b8fd416`, 2.26 GB) | Merge de v0.1.222 sobre `merkle/v221-cos`: todo el linaje propio de la v221-r1 + el trabajo de la v222 |
+
+Alfa quedó healthy con la r1 desde el 2026-12-27 22:08:30 UTC, 0 reinicios, doctor 12,
+`problems: []`. Formato de datos: escribe 2 y lee 3, igual que la 221; volver a la 221 es solo
+cambio de imagen. Rollback: `~/revertir-r222-r1.sh` → `v0.1.221-cos-r1` (`9273ab759075`). El
+`.patch` está en `versiones-omb/parches/v222/` (`v222-r1-port-completo.patch`).
+
+## La línea v0.1.221 (anterior, 2026-12-26)
 
 Árbol `/home/pepeneif/m221`, rama `merkle/v221-cos` (HEAD **`d2a01d4ec0`**), desde **`v0.1.221`**
 (`b218b09c8f`, 2026-12-26 17:50 UTC). Sobre la 220 son **437 commits, 747 archivos,
@@ -49,7 +94,7 @@ ratchet y oxlint en verde, **153 pruebas dirigidas** en verde.
 |---|---|---|
 | `d2a01d4ec0` | `v0.1.221-cos-r1` (`9273ab759075`, 2.26 GB) | Merge de v0.1.221 sobre `merkle/v220-cos` (r7): todo el linaje propio de la v220-r7 + el trabajo de la v221 |
 
-Alfa healthy con la r1 desde el 2026-12-26 22:22:43 UTC, 0 reinicios, doctor 12, `problems: []`.
+Quedó healthy en alfa con la r1 desde el 2026-12-26 22:22:43 UTC, 0 reinicios, doctor 12, `problems: []`.
 Formato de datos: escribe 2 y lee 3, igual que la 220; volver a la 220 es solo cambio de imagen.
 Rollback: `~/revertir-r221-r1.sh` → `v0.1.220-cos-r7` (`377c1afb45aa`). El `.patch` está en
 `versiones-omb/parches/v221/` (`v221-r1-port-completo.patch`).
