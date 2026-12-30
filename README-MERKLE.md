@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.225 + el port propio** en alfa (imagen `v0.1.225-cos-r1`) y **v0.1.171 + parches 022–033**
+> **v0.1.225 + el port propio** en alfa (imagen `v0.1.225-cos-r3`) y **v0.1.171 + parches 022–033**
 > en beta (imagen `v0.1.171-cos-r12`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,14 +9,14 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v225-cos`**, código `c45748ed5b`, lo que corre **alfa** (`v0.1.225-cos-r1`).
+- **Estado vigente:** rama **`merkle/v225-cos`**, código `6906d0b2c1`, lo que corre **alfa** (`v0.1.225-cos-r3`).
 - **Beta:** rama `merkle/v171-p0008` → `0399246e41`, imagen `openmausbot:v0.1.171-cos-r12`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v225-cos`** (`c45748ed5b`) = **estado vigente en alfa**: v0.1.225 + el port propio (159 archivos, +3,718/−682 sobre el tag; 3 conflictos), con r1.
+- **`merkle/v225-cos`** (`6906d0b2c1`) = **estado vigente en alfa**: v0.1.225 + el port propio (159 archivos, +3,718/−682 sobre el tag; 3 conflictos), con r1, r2 y r3.
 - **`merkle/v223-cos`** (`2b66c4514a`) = anterior de alfa: v0.1.223 + el port propio (159 archivos, +3,623/−596 sobre el tag; 4 conflictos), con r1.
 - **`merkle/v222-cos`** (`1046961b6d`) = anterior de alfa: v0.1.222 + el port propio (159 archivos, +3,624/−597 sobre el tag; 4 conflictos), con r1.
 - **`merkle/v221-cos`** (`5281adf709`) = anterior de alfa: v0.1.221 + el port propio (159 archivos, +3,575/−597 sobre el tag; 5 conflictos), con r1.
@@ -37,9 +37,9 @@ modificaciones y la bitácora.
 - `merkle/v169-port`, `merkle/v169-mcpgate`, `merkle/v167-port`, `merkle/v165-port`, `merkle/v153-port`,
   `merkle/port-v143`, `base-v0.1.140` = etapas anteriores, conservadas como historia.
 
-## La línea v0.1.225 (alfa, 2026-12-29)
+## La línea v0.1.225 (alfa, 2026-12-29; r2/r3 2026-12-30)
 
-Árbol `/home/pepeneif/m225`, rama `merkle/v225-cos` (código **`c45748ed5b`**), desde **`v0.1.225`**
+Árbol `/home/pepeneif/m225`, rama `merkle/v225-cos` (código **`6906d0b2c1`**), desde **`v0.1.225`**
 (`4b25f5d8e7`, 2026-12-29 05:22 +0530; release publicada a las 00:46:02 UTC), con la **`v0.1.224`**
 (`b5b92c0367`, release del 2026-12-28 18:48:40 UTC) incluida. Sobre la 223 son **229 commits,
 429 archivos, +14,382/−3,862** (223→224: 223 commits, 403 archivos, +12,794/−3,797; 224→225:
@@ -65,11 +65,17 @@ en upstream). `typecheck` RC=0, `i18n:check` 21 idiomas / 16,052 cadenas, ratche
 | Commit | Imagen | Qué trae |
 |---|---|---|
 | `c45748ed5b` | `v0.1.225-cos-r1` (`9ec7e87fd6ae`, 2.26 GB) | Merge de v0.1.225 sobre `merkle/v223-cos`: todo el linaje propio de la v223-r1 + el trabajo de la 224 y la 225 |
+| `5f111b5c41` | `v0.1.225-cos-r2` (`9a085bc14d6d`, 2.26 GB) | Emojis solos grandes (estilo Signal): 40 px (28 px si son más de 6), sin burbuja, color ni tinte del bot; el texto mezclado conserva la burbuja. 5 archivos, +154/−12; añade `src/lib/emoji-only.ts` y pruebas |
+| `6906d0b2c1` | `v0.1.225-cos-r3` (`08a9411609ea`, 2.26 GB) | Reacciones a 40 px sin borde ni burbuja (a la izquierda en mensajes del bot) y emojis sueltos del usuario alineados al borde derecho de las burbujas del bot con `--bubble-bot` (en simple también `--chat-bubble-inset`), moviéndose al arrastrar el mango. 5 archivos, +31/−4 |
 
-Alfa quedó healthy con la r1 desde el 2026-12-29 10:32:47 UTC, 0 reinicios, doctor 12,
-`problems: []`. Formato de datos: escribe 2 y lee 3, igual que la 223; volver a la 223 es solo
-cambio de imagen. Rollback: `~/revertir-r225-r1.sh` → `v0.1.223-cos-r1` (`4ecd141016ee`). El
-`.patch` está en `versiones-omb/parches/v225/` (`v225-r1-port-completo.patch`).
+Alfa quedó healthy con la r3 desde el 2026-12-30 11:25:28 UTC, 0 reinicios, doctor 12,
+`problems: []` (la r2 corrió healthy desde las 11:10:26 UTC). Formato de datos: escribe 2 y lee 3,
+igual que la 223; moverse entre r1, r2, r3 y la 223 es solo cambio de imagen. Rollback:
+`~/revertir-r225-r3.sh` → `v0.1.225-cos-r2` (`9a085bc14d6d`); `~/revertir-r225-r2.sh` →
+`v0.1.225-cos-r1` (`9ec7e87fd6ae`); `~/revertir-r225-r1.sh` → `v0.1.223-cos-r1` (`4ecd141016ee`).
+Los `.patch` están en `versiones-omb/parches/v225/`: `v225-r1-port-completo.patch`,
+`v225-r2-emojis-solos-grandes.patch` (13,536 B, md5 `5311405afaadf7719a6145aa79d7d32d`) y
+`v225-r3-reacciones-y-emojis-al-borde.patch` (5,886 B, md5 `be1fb975363b11da12df3ae108eafbae`).
 
 ## La línea v0.1.223 (anterior, 2026-12-28)
 
