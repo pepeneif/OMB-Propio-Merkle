@@ -66,4 +66,14 @@ describe.each([["Simple", false], ["Advanced", true]] as const)("%s mode", (_nam
     expect(tag).not.toContain("data-emoji-jumbo");
     expect(tag).toContain("bg-bubble-user");
   });
+
+  it("aligns my emoji-only messages to the bot bubble edge, not the user bubble edge", () => {
+    fixture.advanced = advanced;
+    const mine = renderToStaticMarkup(createElement(ChatView, { bot: one("😀😂", "user") }));
+    expect(mine).toContain(`data-emoji-user-edge="${advanced ? "advanced" : "simple"}"`);
+    const bot = renderToStaticMarkup(createElement(ChatView, { bot: one("😀😂", "bot") }));
+    expect(bot).not.toContain("data-emoji-user-edge");
+    const text = renderToStaticMarkup(createElement(ChatView, { bot: one("hola 😀", "user") }));
+    expect(text).not.toContain("data-emoji-user-edge");
+  });
 });

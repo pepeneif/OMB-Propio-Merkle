@@ -197,9 +197,8 @@ function Chips({ threadId, message, bots = [], align = "start", canReact = true 
       {shown.map(({ emoji, people, fresh }) => {
         const label = t("chat.reaction.chip", { reaction: labelOf(emoji), people: people.join(", ") });
         const chip = cn(
-          "flex items-center gap-1 rounded-full border px-2 py-0.5 text-[13px] leading-5",
+          "flex items-center gap-1 px-0.5 py-0 leading-none text-[40px]",
           fresh && "animate-menu-in",
-          mine === emoji ? "border-accent/50 bg-accent/15" : "border-hairline/40 bg-panel",
         );
         const face = (
           <>
@@ -210,7 +209,7 @@ function Chips({ threadId, message, bots = [], align = "start", canReact = true 
         return canReact && Object.hasOwn(LABEL, emoji) ? (
           <button key={emoji} type="button" aria-pressed={mine === emoji} aria-label={label} title={people.join(", ")}
             onClick={() => react(emoji as Reaction)}
-            className={cn(chip, "hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus")}>
+            className={cn(chip, "transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none motion-reduce:hover:scale-100")}>
             {face}
           </button>
         ) : (

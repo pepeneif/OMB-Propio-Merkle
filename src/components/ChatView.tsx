@@ -279,7 +279,7 @@ const Bubble = memo(function Bubble({
       {message.relay ? <RelayLabel message={message} /> : peer && <PeerLabel peer={peer} bots={bots} />}
       {speaker && !shell && <div className="mb-0.5 px-1 text-end text-[13px] [overflow-wrap:anywhere] font-semibold text-ink-secondary">{speaker}</div>}
       {routineView && <div data-routine-label className="mb-0.5 px-1 text-right text-[11px] [overflow-wrap:anywhere] text-ink-tertiary"><bdi dir="auto">{t("routines.kind.routine")} · {routineView.name}</bdi></div>}
-      <div className={cn("relative flex w-full items-center gap-1.5 has-[[data-force-open]]:max-md:pb-9 has-[[data-force-open]]:touch:pb-9", mine ? "justify-end" : "justify-start")}>
+      <div{...(emojiOnly && mine ? { "data-emoji-user-edge": simple ? "simple" : "advanced" } : {})} className={cn("relative flex w-full items-center gap-1.5 has-[[data-force-open]]:max-md:pb-9 has-[[data-force-open]]:touch:pb-9", mine ? "justify-end" : "justify-start")}>
         {user && (
           <MessageActions
             side={mine ? "user" : "bot"} className={mine ? undefined : "order-1"} time={shell ? formatTime(message.at) : undefined} contextItems={quickInMenu ? undefined : quick(visibleText)}

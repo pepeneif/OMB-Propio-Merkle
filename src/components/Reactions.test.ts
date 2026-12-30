@@ -289,6 +289,16 @@ describe("reaction chips under a message", () => {
     ]);
   });
 
+  it("draws reaction emojis big, without a chip border or bubble, on the left for a bot message", async () => {
+    await render(createElement(ReactionChips, { threadId: "t1", message: reacted }));
+    const chip = chips()[0]!;
+    expect(chip.className).toContain("text-[40px]");
+    expect(chip.className).not.toContain("border");
+    expect(chip.className).not.toContain("bg-panel");
+    expect(chip.className).not.toContain("rounded-full");
+    expect(host.querySelector('[role="group"]')?.className).toContain("justify-start");
+  });
+
   it("draws nothing for a message nobody reacted to", async () => {
     await render(createElement(ReactionChips, { threadId: "t1", message: ASKED }));
     expect(host.innerHTML).toBe("");

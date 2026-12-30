@@ -5088,3 +5088,11 @@ button:disabled.bg-danger {
   font-size: 28px;
   line-height: 1.2;
 }
+
+/* Emoji-only messages (v225-r3): my own emoji-only messages align to the bot bubble's right edge. The bot bubble's max width is --bubble-bot (moved by the resize handle), capped by --chat-bubble-pct; Simple mode also caps by --chat-bubble-inset. */
+:root .chat-column [data-emoji-user-edge="advanced"] {
+  padding-inline-end: calc(100% - min(var(--bubble-bot, var(--chat-bubble-max)), var(--chat-bubble-pct)));
+}
+:root .chat-column [data-emoji-user-edge="simple"] {
+  padding-inline-end: calc(100% - min(var(--chat-bubble-max), var(--chat-bubble-pct), calc(100% - var(--chat-bubble-inset, 82px))));
+}
