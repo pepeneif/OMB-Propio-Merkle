@@ -5073,3 +5073,18 @@ button:disabled.bg-danger {
 [data-composer-actions] > [data-composer-end="mic"] { order: var(--composer-order-mic, 0); }
 [data-composer-actions] > [data-call-root] { order: var(--composer-order-call, 0); }
 [data-composer-actions] > :is([data-composer-send], [data-composer-follow-up]) { order: var(--composer-order-send, 0); }
+
+/* Emoji-only messages (v225-r2): shown at the composer picker's size (40px), without bubble, padding or tint. */
+:root .chat-column [data-emoji-jumbo] .chat-text,
+:root .chat-column [data-emoji-jumbo] .chat-md,
+:root .chat-column [data-emoji-jumbo] .chat-md > p {
+  font-size: 40px;
+  line-height: 1.15;
+  margin: 0;
+}
+:root .chat-column [data-emoji-jumbo="small"] .chat-text,
+:root .chat-column [data-emoji-jumbo="small"] .chat-md,
+:root .chat-column [data-emoji-jumbo="small"] .chat-md > p {
+  font-size: 28px;
+  line-height: 1.2;
+}

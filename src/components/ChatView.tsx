@@ -83,7 +83,7 @@ import { LiveCallBar } from "./LiveCallBar";
 import { BotExchangeLine } from "./BotExchangeLine";
 import { LiveCallChip } from "./LiveCallPill";
 import { effectivePlace, type EffectivePlace } from "@/lib/place";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/cn"; import { emojiOnlyCount } from "@/lib/emoji-only";
 import { activeLocale, intlLocale, t } from "@/lib/i18n";
 import { COMPACT_BUBBLE } from "@/lib/compact-chip";
 import { groupTranscript, isStatusActivity, itemIndexOf, turnDurations, workedLabel } from "@/lib/activity-runs";
@@ -225,7 +225,7 @@ const Bubble = memo(function Bubble({
   const cited = user && !webhookView ? splitTranscriptCitations(shownText) : null;
   const attachments = user && !webhookView ? splitTranscriptAttachments(cited?.display ?? shownText) : null;
   const visibleText = webhookView?.task ?? attachments?.display ?? shownText;
-  const hasAttachments = Boolean(cited?.citations.length || (attachments && (attachments.images.length || attachments.files.length)));
+  const hasAttachments = Boolean(cited?.citations.length || (attachments && (attachments.images.length || attachments.files.length))); const emojiCount = message.kind === "text" && !webhookView && !replyTarget && !viewRaw && !split && !tabled && !hasAttachments && !message.attachments?.length && generatedPaths.length + linkedFiles.length === 0 ? emojiOnlyCount(user ? visibleText : text) : 0, emojiOnly = emojiCount > 0;
   const shareWork = shareWorkItems(Boolean(team), message.kind === "text" ? (user ? visibleText : text) : ""), quick = (words: string) => replyAndCopy(() => onReply?.(message), words).filter((item) => onReply || item.key !== "reply"), quickInMenu = use(QuickActionsInMenuContext) || simple;
   const attachmentsOnly = !webhookView && !replyTarget && !visibleText.trim() &&
     (user ? hasAttachments : generatedPaths.length + linkedFiles.length > 0);
@@ -303,14 +303,14 @@ const Bubble = memo(function Bubble({
           </MessageActions>
         )}
         <div
-          data-chat-bubble={simple ? "simple" : ""} data-look={user ? "user-bubble" : "bot-bubble"}
+          data-chat-bubble={simple ? "simple" : ""} data-look={user ? "user-bubble" : "bot-bubble"}{...(emojiOnly ? { "data-emoji-jumbo": emojiCount > 6 ? "small" : "large" } : {})}
           className={cn(
             tabled ? "w-full" : "w-fit",
-            simple ? !tabled && SIMPLE_BUBBLE_MAX : "max-w-[min(var(--chat-bubble-max),var(--chat-bubble-pct))] rounded-2xl text-[15px] leading-relaxed",
-            !simple && "bbl",
-            !simple && (user ? "bbl-user" : "bbl-bot"),
-            emerging && !streamedReply(message.id) && "turn-answer",
-            user && webhookView
+            emojiOnly ? cn("text-ink", "emoji-jumbo", emojiCount > 6 && "emoji-jumbo-small") : simple ? !tabled && SIMPLE_BUBBLE_MAX : "max-w-[min(var(--chat-bubble-max),var(--chat-bubble-pct))] rounded-2xl text-[15px] leading-relaxed",
+            !emojiOnly && !simple && "bbl",
+            !emojiOnly && !simple && (user ? "bbl-user" : "bbl-bot"),
+            !emojiOnly && emerging && !streamedReply(message.id) && "turn-answer",
+            !emojiOnly && (user && webhookView
               ? cn("overflow-hidden border border-accent/25 bg-card text-ink", simple ? cn("rounded-[18px]", SIMPLE_BUBBLE_TEXT) : "shadow-[0_10px_30px_rgba(0,0,0,0.18)]")
               : attachmentsOnly || split || tabled
                 ? cn("text-ink", simple && SIMPLE_BUBBLE_TEXT)
@@ -318,13 +318,13 @@ const Bubble = memo(function Bubble({
                   ? cn("whitespace-pre-wrap [overflow-wrap:anywhere] text-ink", simple ? shell && speaker ? SIMPLE_BOT_BUBBLE : SIMPLE_USER_BUBBLE : "bg-bubble-user px-4 py-2.5", ownBubbleStyle && "user-bubble-colored", simple && ownBubbleStyle && "antialiased", tinted && TINT_BORDER_CLASS)
                   : formatted
                     ? shell ? cn(formattedReplyWidth(text), "px-1 text-ink") : cn(formattedReplyWidth(text), "rounded-2xl bg-card px-4 py-2.5 text-ink", isFinalBotBubble && TINT_BORDER_CLASS)
-                    : simple ? SIMPLE_BOT_BUBBLE : cn("bg-card px-4 py-2.5 text-ink", BOT_BUBBLE_FINISH, isFinalBotBubble && TINT_BORDER_CLASS),
-            simple && join && !split && !attachmentsOnly && !tabled && joinedCorners(mine ? "end" : "start", join),
+                    : simple ? SIMPLE_BOT_BUBBLE : cn("bg-card px-4 py-2.5 text-ink", BOT_BUBBLE_FINISH, isFinalBotBubble && TINT_BORDER_CLASS)),
+            !emojiOnly && simple && join && !split && !attachmentsOnly && !tabled && joinedCorners(mine ? "end" : "start", join),
           )}
-          style={user && !webhookView && !attachmentsOnly ? { ...ownBubbleStyle, ...(tinted ? { borderColor: tintBorderColor } : {}) } : (isFinalBotBubble ? { borderColor: tintBorderColor } : undefined)}
+          style={emojiOnly ? undefined : user && !webhookView && !attachmentsOnly ? { ...ownBubbleStyle, ...(tinted ? { borderColor: tintBorderColor } : {}) } : (isFinalBotBubble ? { borderColor: tintBorderColor } : undefined)}
           title={stampTitle}
         >
-          {!webhookView && <BubbleResizeHandle kind={user ? "user" : "bot"} className="bbl-handle" />}
+          {!webhookView && !emojiOnly && <BubbleResizeHandle kind={user ? "user" : "bot"} className="bbl-handle" />}
           {replyTarget && (
             <div className="mb-2">
               <ReplyQuote
