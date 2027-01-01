@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { History, List } from "lucide-react";
 import { usePopoverDismiss } from "@/hooks/use-popover-dismiss";
 import { MENU_ITEM_SEPARATOR, MENU_ROW, MENU_SHEET } from "./menu-recipe";
@@ -17,15 +17,30 @@ export interface ChatActivity {
   toggleTools(): void;
 }
 
+const ACTIVITY_EVENT = "omb-chat-activity-change";
+
 function useVisibility(key: string) {
   const [visible, setVisible] = useState(() => {
     try { return localStorage.getItem(key) !== "hide"; }
     catch { return true; }
   });
+  useEffect(() => {
+    const sync = () => {
+      try { setVisible(localStorage.getItem(key) !== "hide"); }
+      catch { /* Keep the preference for this visit. */ }
+    };
+    window.addEventListener(ACTIVITY_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(ACTIVITY_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [key]);
   const toggle = () => {
     setVisible(!visible);
     try { localStorage.setItem(key, visible ? "hide" : "show"); }
     catch { /* Keep the preference for this visit. */ }
+    window.dispatchEvent(new Event(ACTIVITY_EVENT));
   };
   return [visible, toggle] as const;
 }

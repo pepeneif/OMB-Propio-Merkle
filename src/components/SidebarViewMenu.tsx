@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowDownUp, Check, ChevronsDownUp, ChevronsUpDown, Eye, PanelLeft, PanelLeftOpen, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { ArrowDownUp, Check, ChevronsDownUp, ChevronsUpDown, Eye, History, List, PanelLeft, PanelLeftOpen, RotateCcw, SlidersHorizontal, Wrench, X } from "lucide-react";
 
 import { setEdgePin } from "@/lib/edge-pull";
 import { groupDisplayName } from "@/lib/group-name";
@@ -9,7 +9,9 @@ import type { LocaleKey } from "@/locales";
 import { setSidebarDensity, type SidebarDensity } from "@/lib/sidebar-preferences";
 import { DEFAULT_SIDEBAR_VIEW, setSidebarView, sortSidebar, useSidebarView, type SidebarShow, type SidebarSort } from "@/lib/sidebar-view";
 import type { AppState, Bot, Group } from "@/state/store";
+import { useStoreDispatch } from "@/state/store-select";
 
+import { useChatActivity } from "./ChatActivity";
 import { sidebarBotStatus, sidebarGroupActivityTasks } from "./SidebarBotActivity";
 import { SidebarPopoverMenu, type SidebarMenuItem } from "./SidebarPopoverMenu";
 import { UpdateIndicator } from "./UpdateIndicator";
@@ -58,7 +60,7 @@ export type SidebarViewing = ReturnType<typeof useSidebarViewing>;
 const choice = (key: string, label: string, checked: boolean, onSelect: () => void, subtitle?: string): SidebarMenuItem =>
   ({ key, label, subtitle, checked, onSelect, trailing: checked ? <Check size={14} aria-hidden="true" className="shrink-0" /> : null });
 
-export function SidebarViewMenu({ viewing, density, focus, phone, canHide, forced, unread, sections, sectionIds, className, iconSize }: {
+export function SidebarViewMenu({ viewing, density, focus, phone, canHide, forced, unread, sections, sectionIds, className, iconSize, runHistoryBotId }: {
   viewing: SidebarViewing;
   density: SidebarDensity;
   /** Simple on a computer: the avatar column is the sidebar with Keep open off. */
@@ -72,8 +74,12 @@ export function SidebarViewMenu({ viewing, density, focus, phone, canHide, force
   sectionIds: string[];
   className: string;
   iconSize: number;
+  /** The bot whose runs the history entry opens; without one it opens every bot's history. */
+  runHistoryBotId?: string | null;
 }) {
   const { view, show, setShow } = viewing;
+  const activity = useChatActivity();
+  const dispatch = useStoreDispatch();
   const layout: Layout = density === "icons" ? "icons" : view.compact ? "compact" : "comfortable";
   const sizes: Layout[] = phone ? ["comfortable", "compact"] : forced ? ["icons"] : ["comfortable", "compact", "icons"];
   const layouts: Layout[] = canHide && !phone ? [...sizes, "hidden"] : sizes;
@@ -104,6 +110,9 @@ export function SidebarViewMenu({ viewing, density, focus, phone, canHide, force
         name === "unread" ? t("sidebar.unreadFilter.label") : t(SHOW_LABEL[name]),
         name === "unread" ? unread.open : !unread.open && show === name, () => chooseShow(name))),
     }]),
+    { key: "activity-routines", label: t("chat.automation.showInChat"), icon: <List />, checked: activity.routines, keepOpen: true, separatorBefore: true, onSelect: activity.toggleRoutines },
+    { key: "activity-tools", label: t("chat.automation.showTools"), icon: <Wrench />, checked: activity.tools, keepOpen: true, onSelect: activity.toggleTools },
+    { key: "run-history", label: t("chat.automation.openLogs"), icon: <History />, onSelect: () => dispatch({ type: "showRoutines", section: "history", ...(runHistoryBotId ? { botId: runHistoryBotId } : {}) }) },
     { key: "collapse", label: t("sidebar.view.collapseAll"), icon: <ChevronsDownUp />, separatorBefore: true, disabled: !sections.interactive, onSelect: () => sections.foldAll(sectionIds, true) },
     { key: "expand", label: t("sidebar.view.expandAll"), icon: <ChevronsUpDown />, disabled: !sections.interactive, onSelect: () => sections.foldAll(sectionIds, false) },
     {

@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const dispatch = vi.hoisted(() => vi.fn());
 vi.mock("@/state/store-select", () => ({ useStoreDispatch: () => dispatch }));
 
-const { ChatActivityControls } = await import("./ChatActivity");
+const { ChatActivityControls, useChatActivity } = await import("./ChatActivity");
 
 const activity = { routines: true, tools: true, toggleRoutines: vi.fn(), toggleTools: vi.fn() };
 let host: HTMLDivElement, root: Root;
@@ -29,5 +29,28 @@ describe("the Chat activity menu", () => {
   it("does not offer it for a bot of another place, whose runs are not kept here", () => {
     open("cloud:pepper");
     expect([...host.querySelectorAll("button")].some((button) => button.textContent === "Open run history")).toBe(false);
+  });
+});
+
+describe("chat activity preferences", () => {
+  it("keeps two places that read them in sync when one toggles", () => {
+    localStorage.clear();
+    const room = document.createElement("div");
+    document.body.append(room);
+    const view = createRoot(room);
+    const Reader = () => {
+      const activity = useChatActivity();
+      return createElement("div", { "data-activity": `${activity.routines ? "r" : ""}${activity.tools ? "t" : ""}` },
+        createElement("button", { onClick: activity.toggleRoutines }, "toggle"));
+    };
+    flushSync(() => view.render(createElement("div", null, createElement(Reader), createElement(Reader))));
+    const values = () => [...room.querySelectorAll("[data-activity]")].map((node) => node.getAttribute("data-activity"));
+    expect(values()).toEqual(["rt", "rt"]);
+    flushSync(() => room.querySelector<HTMLButtonElement>("button")!.click());
+    expect(values()).toEqual(["t", "t"]);
+    expect(localStorage.getItem("omb-advanced-chat-automation")).toBe("hide");
+    flushSync(() => view.unmount());
+    room.remove();
+    localStorage.clear();
   });
 });
