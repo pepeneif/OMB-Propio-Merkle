@@ -596,10 +596,10 @@ describe("VPS computer", () => {
     expect(mounted.desktopReady).toBe(false);
     // No image or driver probe on the way to the first token.
     expect(fake.calls.filter(({ args }) => args[2] === "image")).toHaveLength(1);
-    expect(fake.calls.filter(({ args }) => checksDesktop(args) && !args.includes("--screenshot-out-file"))).toHaveLength(0);
+    expect(fake.calls.filter(({ args }) => checksDesktop(args) && !args.some((arg) => arg.includes("--screenshot-out-file")))).toHaveLength(0);
     // The first frame is what proves the desktop, and it is the only thing that pays for it.
     await vpsComputerScreenshot(CONFIG, BOT_ID, fake.runner);
-    expect(fake.calls.filter(({ args }) => args.includes("--screenshot-out-file")).length).toBeGreaterThan(0);
+    expect(fake.calls.filter(({ args }) => args.some((arg) => arg.includes("--screenshot-out-file"))).length).toBeGreaterThan(0);
   });
 
   it("still verifies the whole desktop when it has to start a stopped container", async () => {
