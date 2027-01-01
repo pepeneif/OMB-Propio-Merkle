@@ -1,7 +1,7 @@
 # OMB-Propio-Merkle
 
 > **Versión propia de Merkle.Space** — instalación **independiente** de OpenMausBot. Hoy:
-> **v0.1.227 + el port propio** en alfa (imagen `v0.1.227-cos-r1`) y **v0.1.171 + parches 022–033**
+> **v0.1.227 + el port propio** en alfa (imagen `v0.1.227-cos-r3`) y **v0.1.171 + parches 022–033**
 > en beta (imagen `v0.1.171-cos-r12`).
 
 Repo propio de **Merkle.Space** para nuestro uso personal. **No es un fork de trabajo del upstream**:
@@ -9,14 +9,14 @@ el upstream sigue conectado para mandar parches, pero aquí vive nuestra copia c
 modificaciones y la bitácora.
 
 - **Repo:** `pepeneif/OMB-Propio-Merkle` (público, independiente).
-- **Estado vigente:** rama **`merkle/v227-cos`**, código `6083224aae`, lo que corre **alfa** (`v0.1.227-cos-r1`).
+- **Estado vigente:** rama **`merkle/v227-cos`**, código `31ee897ce6`, lo que corre **alfa** (`v0.1.227-cos-r3`).
 - **Beta:** rama `merkle/v171-p0008` → `0399246e41`, imagen `openmausbot:v0.1.171-cos-r12`.
 - El repo `pepeneif/OMB-Merkle` es el fork histórico del upstream (v0.1.130 → 171). **La 192 no se sube
   ahí**: vive solo en este repo.
 
 ## Ramas
 
-- **`merkle/v227-cos`** (`6083224aae`) = **estado vigente en alfa**: v0.1.227 (con 226) + el port propio (164 archivos, +3,946/−607 sobre el tag; 3 conflictos), con r1.
+- **`merkle/v227-cos`** (`31ee897ce6`) = **estado vigente en alfa**: v0.1.227 (con 226) + el port propio (164 archivos, +3,946/−607 sobre el tag; 3 conflictos), con r1, r2 y r3.
 - **`merkle/v225-cos`** (`6906d0b2c1`) = anterior de alfa: v0.1.225 + el port propio (159 archivos, +3,718/−682 sobre el tag; 3 conflictos), con r1, r2 y r3.
 - **`merkle/v223-cos`** (`2b66c4514a`) = anterior de alfa: v0.1.223 + el port propio (159 archivos, +3,623/−596 sobre el tag; 4 conflictos), con r1.
 - **`merkle/v222-cos`** (`1046961b6d`) = anterior de alfa: v0.1.222 + el port propio (159 archivos, +3,624/−597 sobre el tag; 4 conflictos), con r1.
@@ -40,7 +40,7 @@ modificaciones y la bitácora.
 
 ## La línea v0.1.227 (alfa, 2027-01-01)
 
-Árbol `/home/pepeneif/m227`, rama `merkle/v227-cos` (código **`6083224aae`**), desde **`v0.1.227`**
+Árbol `/home/pepeneif/m227`, rama `merkle/v227-cos` (código **`31ee897ce6`**; r2 en `1811617793`, r1 en `6083224aae`), desde **`v0.1.227`**
 (`a6c3172557`, 2026-12-29 18:40:02 UTC), con la **`v0.1.226`** (`90645468b4`, 2026-12-29 11:06:54 UTC)
 incluida. Sobre la 225 son **237 commits, 727 archivos, +31,675/−3,600** (225→226: 224 commits,
 683 archivos, +30,115/−3,190; 226→227: 13 commits, 66 archivos, +1,586/−436). La **226** suma Team
@@ -66,11 +66,17 @@ también fallan sin el cambio).
 |---|---|---|
 | `3c7b104478` | — | Merge de `v0.1.227` (con la 226) sobre `merkle/v225-cos` (`8d271f2f0c`): 3 conflictos resueltos y `Composer.tsx` auto-mergeado |
 | `6083224aae` | `v0.1.227-cos-r1` (`e20451ef4507`, 2.26 GB) | Ajusta la prueba propia de vista previa diferida al nuevo script de un solo viaje (`--screenshot-out-file` va dentro de `-c`), con lo que las pruebas quedan en verde |
+| `1811617793` | `v0.1.227-cos-r2` (`f9b3a3e674ed`, 2.26 GB) | Routine updates, Tool activity y Open run history en el menú Sidebar view (desplegado y compactado); preferencia compartida en vivo con el chat y prueba nueva. 5 archivos, +122/−5 |
+| `31ee897ce6` | `v0.1.227-cos-r3` (`91ee1b918403`, 2.26 GB) | Palomita visible y tooltip de ayuda en los dos interruptores (el estado cambiaba pero no se dibujaba marca). 2 archivos, +5/−2 |
 
-Alfa quedó healthy con la r1 desde el 2027-01-01 11:03:23 UTC, 0 reinicios, doctor 12 y
-`problems: []`. Formato de datos: escribe 2 y lee 3, igual que la 225; volver a la 225-r3 es solo
-cambio de imagen. Rollback: `~/revertir-r227-r1.sh` → `v0.1.225-cos-r3` (`08a9411609ea`). El
-`.patch` está en `versiones-omb/parches/v227/` (`v227-r1-port-completo.patch`).
+Alfa quedó healthy con la r3 desde el 2027-01-01 16:48:37 UTC, 0 reinicios, doctor 12 y
+`problems: []` (r1 desde las 11:03:23 UTC, r2 desde las 16:20:20 UTC). `typecheck` RC=0, oxlint
+0/0, 56 pruebas dirigidas en verde (más el ratchet) para r2/r3. Formato de datos: escribe 2 y lee 3,
+igual que la 225; volver a la 225-r3 es solo cambio de imagen. Rollback: `~/revertir-r227-r3.sh` →
+r2 (`f9b3a3e674ed`), `~/revertir-r227-r2.sh` → r1 (`e20451ef4507`), `~/revertir-r227-r1.sh` →
+`v0.1.225-cos-r3` (`08a9411609ea`). Los `.patch` están en `versiones-omb/parches/v227/`:
+`v227-r1-port-completo.patch`, `v227-r2-menu-sidebar-view-actividad.patch` y
+`v227-r3-palomita-interruptores.patch`.
 
 ## La línea v0.1.225 (anterior, 2026-12-29; r2/r3 2026-12-30)
 

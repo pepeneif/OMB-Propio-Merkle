@@ -19,18 +19,20 @@ Rama propia: **`merkle/v227-cos`** en `pepeneif/OMB-Propio-Merkle`.
 | Revisión | Imagen | ID | Commit | Contenido |
 |---|---|---|---|---|
 | r1 | `openmausbot:v0.1.227-cos-r1` | `e20451ef4507` | `6083224aae` | Merge de `v0.1.227` (con la 226) sobre `merkle/v225-cos` (`8d271f2f0c`): **164 archivos, +3,946/−607** contra el tag; **3 conflictos** resueltos (`file-size-ratchet.test.ts`, `ChatHeadPill.tsx`, `ChatView.tsx`) y un auto-merge en `Composer.tsx`. Conserva todo el linaje propio y suma `stacked` (pastilla apilada en teléfono para chats del Chief), `ResultSuggestion` (sugerencia de Cloud en resultados de automatización) y `followUpDefault = "queue"` del Chief. Commit extra `6083224aae` ajusta la prueba propia de vista previa diferida al nuevo script de un solo viaje. |
+| r2 | `openmausbot:v0.1.227-cos-r2` | `f9b3a3e674ed` | `1811617793` | **Routine updates, Tool activity y Open run history en el menú «Sidebar view»** (desplegado y compactado). Recupera las tres funciones de `ChatActivityControls` que se habían quitado de la cabecera: los dos interruptores filtran el chat en vivo (preferencia en `localStorage` compartida con `ChatView` mediante el evento `omb-chat-activity-change`) y `Open run history` abre Run logs del bot abierto (o el global si no hay chat). **5 archivos, +122/−5**; añade `SidebarViewMenu.activity.dom.test.ts` y amplía `ChatActivity.dom.test.ts`. |
+| r3 | `openmausbot:v0.1.227-cos-r3` | `91ee1b918403` | `31ee897ce6` | **Palomita visible y tooltip de ayuda** en los interruptores Routine updates y Tool activity del menú Sidebar view (el estado cambiaba pero no se dibujaba marca; ahora llevan `trailing` con `Check` y `title` con `showInChatHelp` / `showToolsHelp`). **2 archivos, +5/−2**; amplía la prueba de la palomita. |
 
-Notas de despliegue: imagen de 2.26 GB construida de 2027-01-01 11:00:21 a 11:02:57 UTC (`BUILD_RC=0`). Cortada en alfa el **2027-01-01 11:03:23 UTC** mediante `/home/pepeneif/mgr-guards/bin/cortar-alfa.sh` como unidad transitoria de systemd; `RESULTADO=OK` (healthy, 0 reinicios, versión `0.1.227`, doctor 12, `problems: []`, formato 2).
+Notas de despliegue: r1 construida de 2027-01-01 11:00:21 a 11:02:57 UTC y cortada en alfa el **2027-01-01 11:03:23 UTC** (`RESULTADO=OK`). r2 construida de 16:18:21 a 16:20:04 UTC y cortada el **2027-01-01 16:20:20 UTC** (`RESULTADO=OK`). r3 construida de 16:46:38 a 16:48:19 UTC y cortada el **2027-01-01 16:48:37 UTC** (`RESULTADO=OK`). Los tres cortes se lanzaron desde el host con `/home/pepeneif/mgr-guards/bin/cortar-alfa.sh` como unidad transitoria de systemd; en los tres: healthy, 0 reinicios, versión `0.1.227`, doctor 12, `problems: []`, formato 2.
 
 ## Conflictos y decisión
 
-Ningún parche propio se quitó. Los 3 conflictos se resolvieron conservando nuestro comportamiento:
+Ningún parche propio se quitó. Los 3 conflictos de r1 se resolvieron conservando nuestro comportamiento:
 - **`file-size-ratchet.test.ts`**: se actualizaron los límites reales de los archivos que encogieron (`server/index.ts` 14,299, `server/store.ts` 2,206, `server/vps-computer.ts` 1,361); `Composer.tsx` se compactó a una línea para quedar en 1,038.
 - **`ChatHeadPill.tsx`**: unión de props, `pickerBeside` (nuestro) + `stacked` (nuevo de upstream).
 - **`ChatView.tsx`**: se conservaron nuestros parches y remociones; se añadieron `stacked`, la clase `has-[[data-chathead-stacked]]:items-start` y el import `ResultSuggestion`.
 
 Chocan con parches nuestros y **se mantuvieron quitados** como antes:
-- **`ChatActivityControls` en la cabecera** (parche 024): perdemos los controles rápidos de actividad en la cabecera; ganamos la cabecera limpia que pediste.
+- **`ChatActivityControls` en la cabecera** (parche 024): no regresa a la cabecera; ganamos la cabecera limpia que pediste. En **r2** sus tres funciones viven en el menú **Sidebar view** (Routine updates, Tool activity y Open run history), así que no se pierde la funcionalidad.
 - **`chiefOfStaffBadge` / A17**: perdemos el badge visible del Chief en la cabecera; ganamos la pastilla propia sin esa marca.
 - **`NewThreadHeaderButton`** (v220-r3): perdemos el botón «+» de nuevo hilo en la cabecera; ganamos la cabecera sin ese botón (el nuevo hilo sigue disponible en la pastilla de hilos).
 
@@ -39,30 +41,36 @@ Chocan con parches nuestros y **se mantuvieron quitados** como antes:
 | Archivo | Bytes | md5 | Aplica sobre |
 |---|---:|---|---|
 | `v227-r1-port-completo.patch` | 781,449 | `e60ef4d7bacfb1c0f9240840ca5528cb` | `v0.1.227` (limpio, `git apply --check`) |
+| `v227-r2-menu-sidebar-view-actividad.patch` | 13,711 | `ceae781232601fff8e47b05e880cfb69` | r1 (`c4bfc8fbee`; limpio, `git apply --check`) |
+| `v227-r3-palomita-interruptores.patch` | 3,403 | `ce8b5bb6486086e74f41af16fb572a44` | r2 (`1811617793`; limpio, `git apply --check`) |
 
 ## Reconstrucción
+
+Desde el tag, aplicar el port completo (r1) y, si se quiere el tip exacto de alfa, los incrementales r2 y r3 en orden:
 
 ```bash
 git checkout v0.1.227
 git apply v227-r1-port-completo.patch
+git apply v227-r2-menu-sidebar-view-actividad.patch
+git apply v227-r3-palomita-interruptores.patch
 pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm build:server && pnpm build
-docker build -t openmausbot:v0.1.227-cos-r1 .
+docker build -t openmausbot:v0.1.227-cos-r3 .
 ```
+
+También se puede partir de la rama `merkle/v227-cos` en `pepeneif/OMB-Propio-Merkle` (tip `31ee897ce6`).
 
 ## Verificación
 
-- `pnpm run typecheck`: RC=0.
-- `pnpm run i18n:check`: válido (21 idiomas, 16,169 cadenas).
-- `pnpm exec oxlint` sobre los archivos tocados: 0 warnings / 0 errores.
-- Ratchet de tamaño en verde; **1,615 pruebas dirigidas en verde** en 55 archivos (los 2 fallos de `chat-width` son previos y también fallan en la v225; el de `vps-computer.test.ts` se corrigió en `6083224aae`).
-- Bundle de la imagen con los marcadores `skill-burgers`, `bbl-bot`, `bubble-quote-edge`, `data-emoji-jumbo`, `data-emoji-user-edge` y `data-chathead-inbox`; `vpsEnvironmentId` presente en `dist-server/index.js`.
-- En vivo en alfa: `omb-alfa165-omb-1`, `Up (healthy)`, 0 reinicios, versión `0.1.227`, doctor 12, `problems: []`; arrancó el 2027-01-01 11:03:23 UTC.
+- r1: `pnpm run typecheck` RC=0; `pnpm run i18n:check` válido (21 idiomas, 16,169 cadenas); `oxlint` 0/0 sobre lo tocado; ratchet en verde; **1,615 pruebas dirigidas en verde** en 55 archivos (los 2 fallos de `chat-width` son previos y también fallan en la v225). Bundle con `skill-burgers`, `bbl-bot`, `bubble-quote-edge`, `data-emoji-jumbo`, `data-emoji-user-edge` y `data-chathead-inbox`; `vpsEnvironmentId` presente en `dist-server/index.js`.
+- r2 y r3: `pnpm exec tsc --noEmit -p .` RC=0; `oxlint` 0 warnings / 0 errores sobre los archivos tocados; **56 pruebas dirigidas en verde** en 4 archivos (`Sidebar.header` 23, `Sidebar.simple-layout` 28, `SidebarViewMenu.activity` 2, `ChatActivity` 3) más el ratchet de tamaño (1). Sin cambios de formato de datos (formato 2). En vivo: r3 healthy desde 2027-01-01 16:48:37 UTC, 0 reinicios, doctor 12, `problems: []`.
 
 ## Rollback
 
-- **`~/revertir-r227-r1.sh`** → `openmausbot:v0.1.225-cos-r3` (`08a9411609ea`) desde la r227-r1.
+- **`~/revertir-r227-r3.sh`** → `openmausbot:v0.1.227-cos-r2` (`f9b3a3e674ed`).
+- **`~/revertir-r227-r2.sh`** → `openmausbot:v0.1.227-cos-r1` (`e20451ef4507`).
+- **`~/revertir-r227-r1.sh`** → `openmausbot:v0.1.225-cos-r3` (`08a9411609ea`).
 - Parada suave, lease verificado, `up-verificado.sh` y exigencia de versión + imagen + `problems: []`.
 - `--check` valida el plan sin tocar nada; el motor es `/home/pepeneif/mgr-guards/bin/revertir-version.sh`.
 - No se toca el volumen: 227 y 225 escriben formato 2 y leen 3.
