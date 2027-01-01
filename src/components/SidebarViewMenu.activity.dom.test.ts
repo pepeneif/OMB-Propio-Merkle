@@ -47,13 +47,16 @@ describe("the Sidebar view chat activity entries", () => {
     const routines = row("Routine updates")!, tools = row("Tool activity")!;
     expect(routines.getAttribute("aria-checked")).toBe("true");
     expect(tools.getAttribute("aria-checked")).toBe("true");
+    expect(routines.querySelectorAll("svg")).toHaveLength(2);
     await act(async () => routines.click());
     expect(localStorage.getItem("omb-advanced-chat-automation")).toBe("hide");
     expect(row("Routine updates")!.getAttribute("aria-checked")).toBe("false");
+    expect(row("Routine updates")!.querySelectorAll("svg")).toHaveLength(1);
     expect(row("Tool activity")).not.toBeNull();
     await act(async () => tools.click());
     expect(localStorage.getItem("omb-advanced-chat-tools")).toBe("hide");
     expect(row("Tool activity")!.getAttribute("aria-checked")).toBe("false");
+    expect(row("Tool activity")!.querySelectorAll("svg")).toHaveLength(1);
   });
 
   it("opens the current bot's run history, or every bot's when no chat is open", async () => {
